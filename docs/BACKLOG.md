@@ -343,6 +343,16 @@ security release gate has executed or passed.
   - **Run locally:** `py scripts/tasks.py e2e`, after `py scripts/tasks.py bootstrap`. It installs Chromium and runs the test. Ports 8131 and 3131 must be free.
   - The task is not part of `ci`, so the `ci` test count and duration are unchanged.
   - **CI:** the new workflow `.github/workflows/e2e-smoke.yml` (job `e2e-smoke`) runs it on pull requests and on `main`. It runs on ubuntu-24.04 with read-only permissions, no secrets and a 15-minute timeout, and uploads the Playwright report only on failure. It is **NOT a required check**.
+- **Status (2026-11-28): OPEN, NOT accepted.** *(Superseded the same day by the OWNER DECISION (2026-11-28) below; kept as history.)* Correction to the 2026-11-13 update, which is kept as history: the test is no longer only on a branch; it was merged to `main` in PR #261 (merge commit `d66f741eaeeccd6dac31eb19be7e3dd7a731ad96`, 2026-11-13). Acceptance ("Test runs locally and in CI without paid model calls") was checked against the recorded evidence:
+  - **Without paid model calls:** supported by the code on `main`: the test-only launcher uses a fixed fake model adapter and an environment allowlist that excludes model keys, and the `e2e-smoke` workflow has no secrets.
+  - **Runs in CI:** **evidence missing.** No `e2e-smoke` run (run number, commit and result) on PR #261 or on `main` is recorded in the repository or the git log.
+  - **Runs locally:** **evidence missing as command output.** The repository states it runs locally, and a later entry states the smoke test "still … passes", but no `py scripts/tasks.py e2e` output (date, commit, pass count) is recorded.
+  - Acceptance needs both missing records; until then SKEL-007 stays **OPEN**.
+- **OWNER DECISION (2026-11-28): SKEL-007 ACCEPTED**, on the acceptance "Test runs locally and in CI without paid model calls", after the owner supplied the two missing records on 2026-11-28:
+  - **Without paid model calls:** the code on `main` (PR #261, merge commit `d66f741eaeeccd6dac31eb19be7e3dd7a731ad96`): `apps/web/e2e/api_launcher.py` uses a fixed fake model adapter and an environment allowlist that excludes model keys, and `.github/workflows/e2e-smoke.yml` uses no secrets.
+  - **Runs in CI:** owner-reported (2026-11-28): the `e2e-smoke` check passed on PR #261 / merge commit `d66f741`. The run number was not captured. Recorded here and in `docs/PROJECT_STATUS.md` (2026-11-28 entry).
+  - **Runs locally:** owner-run `py scripts/tasks.py e2e` on 2026-11-28, on `main` at `bcaca2877f3e1269b02f3f8bb9142de286449e70` plus the uncommitted docs-only changes of this branch. Owner-reported output: Ruff "All checks passed!", "1 file already formatted"; mypy "Success: no issues found in 1 source file"; Playwright "Running 1 test using 1 worker", "ok 1 [chromium] › e2e\project-analysis.spec.ts:7:1 › creates a project and saves a fake-model synthetic analysis (1.2s)", "1 passed (8.9s)". Recorded here and in `docs/PROJECT_STATUS.md` (2026-11-28 entry).
+  - **Limits, unchanged:** `e2e-smoke` is **NOT a required check**, and the test does not exercise the environment-based production wiring (the provenance it asserts comes from the launcher's fake).
 
 ### Epic IAM — Owner and guest access foundation
 
@@ -953,6 +963,10 @@ of this backlog.
   - Closes the INFRA-001 gaps: TM-IAM-005 protected environments, and TM-DATA-007 plan review, protected production environment and least-privilege deploy role.
   - The local-credential exception, its scope and its end condition are recorded in `docs/INFRASTRUCTURE.md`.
 - **Scope note (2026-10-13):** reduced by owner decision to the documented local-credential exception (about 1 h). The CI plan job, protected environment and deploy role are deferred, so TM-IAM-005 and TM-DATA-007 remain unmet. First apply and image pushes use the owner's local credentials.
+- **Status (2026-11-28): INFRA-005 remains OPEN (not accepted); owner decision pending on the exception's end condition and scope wording.** `docs/INFRASTRUCTURE.md`, "Local-credential apply exception", records the exception, a scope and an end condition, but two open questions block acceptance under the reduced scope:
+  - **(a) End condition:** the exception says "Until INFRA-005 (plan and apply path) is accepted", so accepting INFRA-005 would end the exception while owner applies with local credentials continue.
+  - **(b) Scope wording:** the scope says "no database or compute resource while the ADR-005 gates are open", although both the database and the compute tiers were applied under the exception.
+  - TM-IAM-005 and TM-DATA-007 remain **UNMET**; the CI plan job, the protected environment and the deploy role stay deferred (2026-10-13 scope note).
 
 #### INFRA-002 — Deploy frontend, API, queue, worker, object storage, and auth
 
@@ -1265,6 +1279,7 @@ of this backlog.
   - **Deploying:** deploying images built on a new base does require a rerun, since the running images change.
   - **ECR push rule:** the rule of 2026-11-18 ("no push unless a deploy replaces the running set") is superseded by the 2026-11-25 decision: one push, and deploy only if the scan is clean.
 - **Note (2026-11-27):** the 2026-11-25 rerun clarification above applies unchanged; the 2026-11-27 revert of the base pin needs no rerun by itself, and any deploy of new images needs one.
+- **Update (2026-11-28), SG-07 result line of the 2026-11-13 amendment:** the date in "unmet while SG-07 item 2 stays open (accepted until 2026-12-04)" predates the OWNER DECISION of 2026-11-27, which extended the SG-07 item 2 risk acceptance to **2026-12-18** (`docs/INFRASTRUCTURE.md`, SG-07 register item 2). SG-07 remains **UNMET** while item 2 stays open. The 2026-11-13 line is kept as history.
 
 #### HARD-003 — Configure alarms, quotas, budgets, and circuit breakers
 
@@ -1600,4 +1615,5 @@ Re-baselined 2026-10-13 (see the deployment calendar in section 2 and [ADR-018](
 
 SKEL-007 (Playwright end-to-end smoke test, P1) is unstarted and remains open.
 *Updated 2026-11-13:* SKEL-007 is implemented on a branch. It runs locally and in the new `e2e-smoke` CI job, which is not a required check. It is not accepted; the owner decides (see SKEL-007 above).
+*Updated 2026-11-28:* correction: SKEL-007 was merged to `main` in PR #261 on 2026-11-13. It stays **OPEN**: no `e2e-smoke` CI run result and no local run output is recorded (see SKEL-007 above). *Superseded the same day:* SKEL-007 is **ACCEPTED** (OWNER DECISION 2026-11-28, see SKEL-007 above).
 Do not add production deployment scope outside the INFRA items.
