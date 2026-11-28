@@ -1,4 +1,56 @@
-# Project Status â€” AI Quality Engineering Copilot
+# Project Status — AI Quality Engineering Copilot
+
+## SKEL-007 accepted, INFRA-005 open, HARD-002 SG-07 date, status title — 2026-11-28
+
+**Status:** docs only, on branch `docs/record-skel-007-infra-005-2026-11-28`.
+No code, infra, workflow, fixture, evidence or test file changed, and no AWS
+or model call was made.
+
+- **OWNER DECISION (2026-11-28): SKEL-007 ACCEPTED** ([BACKLOG](BACKLOG.md),
+  SKEL-007). It was merged to `main` in PR #261 (`d66f741`, 2026-11-13); the
+  2026-11-13 "implemented on a branch" notes are corrected without deleting
+  them, and the earlier 2026-11-28 "OPEN" line is kept there as history.
+  - **Without paid model calls:** the code on `main` (fake model adapter and
+    an environment allowlist in the launcher; no secrets in the workflow).
+  - **CI:** owner-reported: the `e2e-smoke` check passed on PR #261 / merge
+    commit `d66f741`; run number not captured.
+  - **Local:** owner-run `py scripts/tasks.py e2e` on 2026-11-28, on `main` at
+    `bcaca2877f3e1269b02f3f8bb9142de286449e70` plus the uncommitted docs-only
+    changes of this branch: Ruff "All checks passed!", "1 file already
+    formatted"; mypy "Success: no issues found in 1 source file"; Playwright
+    "ok 1 [chromium] › e2e\project-analysis.spec.ts:7:1 › creates a project
+    and saves a fake-model synthetic analysis (1.2s)", "1 passed (8.9s)".
+  - **Limits:** `e2e-smoke` is **NOT a required check**, and the test does not
+    exercise the environment-based production wiring.
+- **INFRA-005: OPEN, NOT accepted;** owner decision pending on the
+  exception's end condition and scope wording ([BACKLOG](BACKLOG.md),
+  INFRA-005). (a) The exception in [INFRASTRUCTURE](INFRASTRUCTURE.md),
+  "Local-credential apply exception", applies "Until INFRA-005 (plan and apply
+  path) is accepted", so accepting would end it while owner applies continue.
+  (b) Its scope says "no database or compute resource", although both tiers
+  were applied under it. TM-IAM-005 and TM-DATA-007 remain **UNMET**; the CI
+  plan job, the protected environment and the deploy role stay deferred.
+- **HARD-002:** a dated update line notes that the SG-07 result line's
+  "accepted until 2026-12-04" predates the 2026-11-27 extension to 2026-12-18.
+  Every other `2026-12-04` hit in `docs/` is a dated history entry, already
+  carries a 2026-11-27 pointer, or is in the evidence folder; none was edited.
+- **Title:** line 1 of this file was double-encoded (`â€”` for an em dash) and
+  is restored as UTF-8. The "Next action" footer has a current 2026-11-28
+  paragraph; the old one is kept as history.
+
+**SG-07:** **UNMET** and blocking release. The item 2 risk acceptance runs
+until 2026-12-18, but the decision is due by 2026-12-04, because a fix found
+after the 2026-12-06 freeze cannot be deployed without a freeze exception.
+
+**Dependabot (as stated by the owner on 2026-11-28; not re-checked here):**
+#270, #282 and #283 are dev-dependency bumps with failing checks, to be handled
+by hand; #272 and #273 (AWS provider 6.73) stay open until after the release.
+
+**Open:** PORT-005, PORT-006, PORT-007 and PORT-008 before the 2026-12-20
+release; INFRA-005 (OPEN: owner decision on the exception's end condition and
+scope wording); the SG-07 decision by 2026-12-04; weekly base-digest checks on
+2026-11-30, 2026-12-07 and 2026-12-14; SG-07 item 11; the first monthly bill
+and Cognito charge; the deploy freeze on 2026-12-06.
 
 ## Base pin reverted, SG-07 item 2 acceptance extended, PORT-004 accepted — 2026-11-27
 
@@ -4846,6 +4898,12 @@ release milestone.
 - Cost and latency baselines.
 
 ## Next action
+
+**Current (2026-11-28):** the SG-07 decision by 2026-12-04 (the SG-07 item 2
+risk acceptance runs until 2026-12-18, but a fix found after the freeze cannot
+be deployed without a freeze exception); the deploy freeze on 2026-12-06; then
+PORT-005 to PORT-008 before the 2026-12-20 release. INFRA-005 stays OPEN
+(see the 2026-11-28 entry at the top). The paragraph below is history.
 
 INFRA-001 was accepted on 2026-10-12 and ADR-017 (network egress and database
 connectivity) on 2026-10-13. Next, INFRA-002 builds the application tier on that
