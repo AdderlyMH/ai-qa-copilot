@@ -1,5 +1,57 @@
 # Project Status — AI Quality Engineering Copilot
 
+## Claims audit fixes (audit lens 1) — 2026-11-28 (later)
+
+**Status:** docs only, on branch `docs/audit-claims-fixes-2026-11-28`. No
+code, infra, workflow, fixture, evidence, test or `apps/web/src` file changed,
+and no AWS or model call was made. The only network call was the advisory
+lookup of `npm audit --omit=dev --audit-level=high` ("found 0
+vulnerabilities").
+
+- **Input:** a read-only claims-versus-evidence audit (lens 1). The audit
+  report is kept **outside the repository** and is not committed.
+- **Fixed:**
+  - **A-01:** the README status box is dated 2026-11-28. It records HARD-002 as
+    run on 2026-11-20 and accepted on 2026-11-21 under the 2026-11-13
+    amendment, and says that "accepted" means the amended acceptance was
+    applied, not that all gates passed. The Security table is copied from
+    EVALUATION_REPORT section 4. The SG-07 item 2 date is 2026-12-18, with the
+    decision due by 2026-12-04. The base-scan paragraph now covers all three
+    rejected bases, from the SG-07 register.
+  - **A-07:** the README Problem paragraph says "is designed to", and names
+    the parts that are not deployed (INFRA-013 retrieval and embeddings,
+    INFRA-004 execution, OpenAPI and PDF parsing).
+  - **A-03:** the README Evaluation section says that production B1/v1
+    (`gpt-5.6-terra`) was never benchmarked, and that no validation or holdout
+    case and no EG gate has a result.
+  - **A-05 and A-09:** EVALUATION_REPORT section 4 says that no gate result
+    was measured against production, and that the tested dependency set
+    differs from the deployed images. It notes that the evidence README
+    predates the 2026-11-21 acceptance and the 2026-11-27 extension. The
+    evidence folder is unchanged.
+  - **A-06:** the DEMO_SCENARIO and ARCHITECTURE_DIAGRAMS headers read
+    "Accepted" and point to the BACKLOG limits; the draft lines are kept as
+    history. "(draft)" is removed from the two README links.
+  - **A-08:** `py scripts/tasks.py ci` was run on 2026-11-28 on this branch
+    (base `e9f8090` plus these uncommitted docs changes) and exited 0. Pytest
+    reported "collected 2248 items" and "2167 passed, 81 skipped, 8 warnings
+    in 232.80s". "Manifest check passed: 93 files." and "Documentation
+    validation passed." were also printed. The counts equal the README's
+    2026-11-14 figure, which is now dated 2026-11-28.
+- **Deferred:**
+  - **A-02:** the SG-07 release-outcome wording waits for the owner's SG-07
+    decision, due by 2026-12-04.
+  - **A-04:** the `apps/web` `/demo` page caveats go in a separate web pull
+    request. Whether `/demo` is served from any deployed host is **NOT
+    verified**.
+  - **A-10:** the stale evaluation-plan text is post-release work.
+- **HARD-002 rerun rule and web source:** [BACKLOG](BACKLOG.md), HARD-002,
+  OWNER DECISION (2026-11-25), requires a rerun before the freeze if
+  "application source, dependencies (`pyproject.toml`, `uv.lock`,
+  `package-lock.json`) or the running images change". It does not say whether
+  `apps/web/src` counts as application source: **NOT verified**. This
+  docs-only change touches none of those paths.
+
 ## INFRA-005 exception amended, INFRA-005 accepted under the reduced scope — 2026-11-28 (later)
 
 **Status:** docs only, on branch `docs/infra-005-exception-wording-2026-11-28`.

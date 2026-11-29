@@ -2,13 +2,13 @@
 
 An AI quality-engineering copilot that analyzes requirements and OpenAPI specs, generates grounded API tests, and shows its evidence, with restricted execution deliberately off.
 
-> **Status (2026-11-14)**
+> **Status (2026-11-28)**
 >
 > - **Live:** a static guest demo snapshot, and an owner app with Cognito sign-in, synthetic-text analysis with OpenAI and Markdown/text upload with a visible status ([ADR-018](docs/adr/ADR-018-production-composition-lambda-runtime-and-secrets.md) production scope; [project status](docs/PROJECT_STATUS.md)).
 > - **Disabled on purpose:** restricted execution, production retrieval and indexing, and Anthropic Claude in production ([ADR-018](docs/adr/ADR-018-production-composition-lambda-runtime-and-secrets.md), owner decision 2026-10-13).
 > - **Evaluation limit:** the development split cannot measure model accuracy: in 59 of 60 cases the model-visible inputs do not identify the expected answer ([ADR-015](docs/adr/ADR-015-informed-baseline-development-comparison.md), amendment of 2026-10-05).
-> - **SG-07 item 2:** two Medium container findings on the deployed images are an accepted risk until 2026-12-04 ([SG-07 disposition register](docs/INFRASTRUCTURE.md#sg-07-disposition-register)).
-> - **HARD-002** (the threat-model verification matrix) is **not yet run**; **SG-08** is reported as unmet by owner decision ([BACKLOG](docs/BACKLOG.md), HARD-002).
+> - **SG-07 item 2:** two Medium container findings on the deployed images are an accepted risk until 2026-12-18 (extended by owner decision on 2026-11-27). SG-07 stays **unmet** and blocks release; the owner's decision is due by 2026-12-04, before the 2026-12-06 deploy freeze ([SG-07 disposition register](docs/INFRASTRUCTURE.md#sg-07-disposition-register); [project status](docs/PROJECT_STATUS.md)).
+> - **HARD-002** (the threat-model verification matrix) was run on 2026-11-20 and **accepted** by the owner on 2026-11-21 under the owner amendment of 2026-11-13. "Accepted" means the amended acceptance was applied, not that all gates passed: SG-02, the SG-03 allowed path, SG-07 and SG-08 are **unmet** ([BACKLOG](docs/BACKLOG.md), HARD-002; [Security](#security)).
 
 ## Problem
 
@@ -18,12 +18,16 @@ often produce plausible but unsupported test cases, weak traceability, unsafe
 tool execution, and no measurable quality or cost controls
 ([project charter](docs/PROJECT_CHARTER.md)).
 
-The copilot grounds findings in uploaded requirements and OpenAPI evidence,
-produces schema-validated analysis and test artifacts, links requirements to
-risks and tests, requires explicit approval before any API execution, and
-measures quality and cost against a versioned benchmark (charter, section 2).
-Several of these parts exist in code but are not deployed; see the status box
-and [Limitations](#limitations).
+The copilot is designed to ground findings in uploaded requirements and
+OpenAPI evidence, produce schema-validated analysis and test artifacts, link
+requirements to risks and tests, require explicit approval before any API
+execution, and measure quality and cost against a versioned benchmark
+(charter, section 2). Several of these parts exist in code but are not
+deployed: production retrieval and embeddings (INFRA-013), restricted
+execution against a sandbox target (INFRA-004), and OpenAPI and PDF parsing
+(production parses Markdown and text only). The benchmark has no release
+evaluation result (see [Evaluation](#evaluation)). See the status box and
+[Limitations](#limitations).
 
 ## Demo
 
@@ -78,8 +82,9 @@ python scripts/tasks.py e2e
 | `e2e` | The Playwright smoke test: creates a project and saves a synthetic analysis against a test-only API launcher with SQLite and a fixed fake model. |
 | `db-check` | Runs migrations, rollback and the project routes against an isolated PostgreSQL container. |
 
-Last recorded run: 2248 collected, 2167 passed, 81 skipped on 2026-11-14 via
-`py scripts/tasks.py ci`.
+Last recorded run: 2248 collected, 2167 passed, 81 skipped, 8 warnings on
+2026-11-28 via `py scripts/tasks.py ci` (exit 0). The counts equal the
+2026-11-14 run.
 
 What runs without keys, and what does not:
 
@@ -119,26 +124,43 @@ owner-app deploy run only by manual dispatch.
   full runs per provider (Claude C1/v1 and OpenAI O1/v1, 31 development cases,
   2026-10-09). Its results are design-set results, not independently validated,
   never B1, B2 or gate evidence, and make no significance claim.
+- **The production model was never benchmarked.** Production uses B1/v1
+  (`gpt-5.6-terra`); the OpenAI comparison runs used O1/v1 (`gpt-6.1-sol`)
+  ([evaluation report](docs/EVALUATION_REPORT.md)).
+- **No release evaluation has run.** No validation or holdout case has been
+  scored, and no evaluation gate (EG-01 to EG-09) has a recorded result
+  ([evaluation report](docs/EVALUATION_REPORT.md)).
 - No accuracy, latency or quality figure is claimed here.
 
 ## Security
 
 The threat model defines eight release gates
 ([THREAT_MODEL, section 14](docs/THREAT_MODEL.md#14-security-release-gates)).
-HARD-002 evaluates them and is **not yet run** (planned for 2026-12-01 to
-2026-12-04). Results already fixed by the owner amendment of 2026-11-13
-([BACKLOG](docs/BACKLOG.md), HARD-002):
+HARD-002 evaluates them. It was run on 2026-11-20 on commit `6aca5a1` and
+accepted by the owner on 2026-11-21 under the owner amendment of 2026-11-13.
+"Accepted" means the amended acceptance was applied, not that all gates
+passed ([BACKLOG](docs/BACKLOG.md), HARD-002;
+[evidence](docs/evidence/hard-002-2026-11-20/README.md#gate-table)). The
+table is copied from the
+[evaluation report, section 4](docs/EVALUATION_REPORT.md#4-safety):
 
-| Gate | Recorded status |
+| Gate | Recorded result |
 |---|---|
-| SG-01 Parser matrix | Not yet evaluated by HARD-002 |
-| SG-02 Untrusted-content matrix | Unmet: no executable check runs the SEC-PI cases against the application |
-| SG-03 Network matrix | The allowed path (SEC-NET-006) is unmet: the executor is disabled |
-| SG-04 Approval integrity | Not yet evaluated by HARD-002 |
-| SG-05 Authorization and isolation | Not yet evaluated by HARD-002 |
-| SG-06 Secret handling | Not yet evaluated by HARD-002 |
-| SG-07 Security scanning | Unmet while SG-07 item 2 stays open (accepted until 2026-12-04) |
-| SG-08 Deployment policy | Unmet: no live exposure test, and executor egress is not shown |
+| SG-01 | 35/35 tests, tests pass on the run commit |
+| SG-02 | UNMET |
+| SG-03 | Allowed path (SEC-NET-006) UNMET; 37 denial-path tests with no failures |
+| SG-04 | 27/27 tests, tests pass on the run commit |
+| SG-05 | 128/128 tests, tests pass on the run commit |
+| SG-06 | Partial: 33/33 tests, db-check 151, 0 canary matches; history, image-layer and log scans NOT RUN |
+| SG-07 | UNMET while SG-07 item 2 is open; 0 findings at blocking scanner levels |
+| SG-08 | UNMET; 29 contract tests with no failures |
+| EVAL-007 clause | UNMET |
+
+The tests ran on the run commit's source, not against the deployed system,
+and the run commit's dependency set differs from the deployed images' set
+([evidence](docs/evidence/hard-002-2026-11-20/README.md)). SG-07 item 2 is
+risk-accepted until 2026-12-18; SG-07 stays unmet and blocks release, and the
+owner's decision is due by 2026-12-04.
 
 - **Security harness** (`scripts/security_harness.py`): a **fixture-versus-table
   consistency check** through fake adapters. It is never evidence that the
@@ -146,10 +168,15 @@ HARD-002 evaluates them and is **not yet run** (planned for 2026-12-01 to
 - **HARD-001 scanners** (accepted 2026-11-12): GitHub secret scanning, Bandit,
   pip-audit, `npm audit`, Dependabot, the Amazon ECR scan on push and Checkov.
   Container scanning is read by the owner and is not part of CI.
-- **SG-07 item 2:** a newer base image scanned on 2026-11-13 removed the two
-  Medium findings but added High and Medium ones, so the pin was reverted and
-  nothing was deployed from it
-  ([Refresh the base image digest](docs/INFRASTRUCTURE.md#refresh-the-base-image-digest)).
+- **SG-07 item 2:** three newer base images (scanned 2026-11-13, 2026-11-16
+  to 2026-11-18, and 2026-11-25 to 2026-11-27; owner-run) each removed the two
+  Medium findings but carried the same High (`rpm`, `rpm-libs`) and Medium and
+  Low (`sqlite-libs`) findings, so the pin was reverted to the 2026-11-09 base
+  and nothing was deployed from them. The production images are still the
+  2026-11-07 set
+  ([SG-07 disposition register](docs/INFRASTRUCTURE.md#sg-07-disposition-register),
+  item 2;
+  [Refresh the base image digest](docs/INFRASTRUCTURE.md#refresh-the-base-image-digest)).
 
 ## Limitations
 
@@ -202,8 +229,8 @@ ADR-015). A monthly total is not recorded.
   [control traceability matrix](docs/CONTROL_TRACEABILITY_MATRIX.md)
 - [Evaluation plan](docs/EVALUATION_PLAN.md) and the
   [benchmark fixture guide](fixtures/benchmark/README.md)
-- [Evaluation report (draft)](docs/EVALUATION_REPORT.md)
-- [Demo scenario and reset process (draft)](docs/DEMO_SCENARIO.md)
+- [Evaluation report](docs/EVALUATION_REPORT.md)
+- [Demo scenario and reset process](docs/DEMO_SCENARIO.md)
 - [Local development guide](docs/LOCAL_DEVELOPMENT.md)
 - [Infrastructure and runbooks](docs/INFRASTRUCTURE.md), including
   [restore and rollback](docs/INFRASTRUCTURE.md#restore-and-rollback-procedures-hard-004-2026-11-12)

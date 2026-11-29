@@ -148,7 +148,10 @@ HARD-002 was run on 2026-11-20 on commit `6aca5a1` and accepted by the owner
 on 2026-11-21 under the amendment of 2026-11-13. "Accepted" means the amended
 acceptance was applied, not that all gates passed
 ([evidence and gate table](evidence/hard-002-2026-11-20/README.md#gate-table);
-[BACKLOG](BACKLOG.md), HARD-002).
+[BACKLOG](BACKLOG.md), HARD-002). The evidence README predates the owner's
+2026-11-21 acceptance and the 2026-11-27 extension of the SG-07 item 2 risk
+acceptance to 2026-12-18, so its "NOT Accepted" and "until 2026-12-04" lines
+are kept as the record of the run, not as current status.
 
 | Gate | Recorded result |
 |---|---|
@@ -165,6 +168,13 @@ acceptance was applied, not that all gates passed
 The security harness (57/57) is a fixture-versus-table consistency check, not
 evidence that the application enforces a gate. Restricted execution is
 disabled in production, so no execution safety was measured live.
+
+The run made no live test against the deployed system, so none of these gate
+results was measured against production. The tests exercise the run commit's
+source; the deployed images were built from an earlier commit with the same
+`apps/api/src` but different `pyproject.toml`, `uv.lock` and
+`apps/api/Dockerfile.lambda`, so the tested dependency set is not exactly the
+deployed one ([evidence, identity of the run and Not run](evidence/hard-002-2026-11-20/README.md)).
 
 ## 5. Quality
 
