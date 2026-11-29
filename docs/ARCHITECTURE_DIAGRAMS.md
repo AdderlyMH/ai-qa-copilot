@@ -1,6 +1,11 @@
 # Architecture Diagrams — AI Quality Engineering Copilot
 
-**Draft (PORT-002), 2026-11-19.** These diagrams were derived on 2026-11-19
+**Accepted (PORT-002, 2026-11-20).** ACCEPTED by the owner on 2026-11-20,
+with the limit listed in [BACKLOG](BACKLOG.md), PORT-002: "matches the
+deployed system" is verified against committed docs and source, not by
+inspecting the live account.
+
+*History (kept):* **Draft (PORT-002), 2026-11-19.** These diagrams were derived on 2026-11-19
 from committed documents and source code only. They were not checked against
 the live AWS or Cloudflare accounts; "deployed" means what the committed
 records say was applied or deployed. Owner review is pending, and PORT-002 is

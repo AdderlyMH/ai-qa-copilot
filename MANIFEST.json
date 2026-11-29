@@ -82,8 +82,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 13285,
-      "sha256": "23b8f8bad2b2cf5b21c2036526926b254679e02f9690dfb7999c07d7b4f9772a"
+      "bytes": 15213,
+      "sha256": "41a6e4e794628cedd34401e0d26e38fad7e85b31155f63f71216070a0b0e9afa"
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -92,8 +92,8 @@
     },
     {
       "path": "docs/ARCHITECTURE_DIAGRAMS.md",
-      "bytes": 16936,
-      "sha256": "5f4bd89cc7a89bdc8f9e6aa545ec834274acd108cd8501ff588fcbed11a5f7c5"
+      "bytes": 17200,
+      "sha256": "d701d07477ab2a734d0dfac5801df33e53354bce5cd056a53e929435c6c2f5f5"
     },
     {
       "path": "docs/B1_CANDIDATE_EXECUTOR.md",
@@ -117,8 +117,8 @@
     },
     {
       "path": "docs/DEMO_SCENARIO.md",
-      "bytes": 13382,
-      "sha256": "c0a562382ca94c932b8b42bcc56dcc908993d4d6f6c88ba57ea347c9742aac6b"
+      "bytes": 13564,
+      "sha256": "8282e89b354c406457d7500c10ee844d7e67e51aa118ba9ebb20e588337eeed6"
     },
     {
       "path": "docs/EVALUATION_PLAN.md",
@@ -127,8 +127,8 @@
     },
     {
       "path": "docs/EVALUATION_REPORT.md",
-      "bytes": 15904,
-      "sha256": "8ab0ac82d284e03c5852bbe559b0d17492c21840d5496af56f1fa20bfd231b7c"
+      "bytes": 16626,
+      "sha256": "736efacc74627baa343f04f7219cfcbc91d142a4520100046d8b9c49e9ff95a4"
     },
     {
       "path": "docs/EVALUATION_V4_LABEL_REVIEW.md",
@@ -172,8 +172,8 @@
     },
     {
       "path": "docs/PROJECT_STATUS.md",
-      "bytes": 283538,
-      "sha256": "ff85e94e340e2b4b49a96eab4be779cab971b888c1bd77a3e58196ffdd087eeb"
+      "bytes": 286673,
+      "sha256": "f4b34e09e56f4fd9cb4e1fb75c0070ccc80f758ac99679e866256ab75799f8c7"
     },
     {
       "path": "docs/REPOSITORY_GOVERNANCE.md",

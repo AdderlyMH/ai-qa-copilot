@@ -1,6 +1,10 @@
 # Demo Scenario — AI Quality Engineering Copilot
 
-**Draft (PORT-004), 2026-11-21.** Owner review is pending, and PORT-004 is not
+**Accepted (PORT-004, decided 2026-11-25).** ACCEPTED by the owner on
+2026-11-25 (recorded 2026-11-27), with the limits listed in
+[BACKLOG](BACKLOG.md), PORT-004.
+
+*History (kept):* **Draft (PORT-004), 2026-11-21.** Owner review is pending, and PORT-004 is not
 accepted. Each step cites the committed document or source file it comes from
 (see [Sources](#8-sources)). No command here is new: each one is copied from
 the cited runbook. Timings are a plan, not a measurement.
