@@ -1,5 +1,43 @@
 # Project Status — AI Quality Engineering Copilot
 
+## INFRA-005 exception amended, INFRA-005 accepted under the reduced scope — 2026-11-28 (later)
+
+**Status:** docs only, on branch `docs/infra-005-exception-wording-2026-11-28`.
+No code, infra, workflow, fixture, evidence or test file changed, and no AWS
+call was made.
+
+- **OWNER DECISION (2026-11-28): the local-credential exception is amended**
+  ([INFRASTRUCTURE](INFRASTRUCTURE.md), "Local-credential apply exception"; the
+  original wording is kept there as history).
+  - **End condition:** the exception **stays in force** until a CI-driven
+    apply path exists, that is, until the deferred remainder of INFRA-005 (CI
+    plan job from a protected environment, least-privilege deploy role, manual
+    approval before apply) or a successor item is accepted. That remainder is
+    deferred past the 2026-12-20 release. Accepting INFRA-005 under its
+    reduced scope does not end the exception.
+  - **Scope:** the `infra/bootstrap` and `infra/environments/production`
+    roots. The database and compute tiers, among others, were applied under the
+    exception by the owner with local credentials; a complete list of every
+    apply is **NOT verified**. On ADR-005, the database gate condition is
+    recorded as met before the database apply (ADR-020), and the validation
+    conditions as unmet; the compute and verification gate status at each
+    apply is **NOT verified**.
+- **OWNER DECISION (2026-11-28): INFRA-005 ACCEPTED under the reduced scope**
+  (the documented exception only; [BACKLOG](BACKLOG.md), INFRA-005). This
+  resolves conflicts (a) and (b) of the earlier 2026-11-28 entry, whose OPEN
+  status is kept as history. TM-IAM-005 and TM-DATA-007 remain **UNMET**; the
+  CI plan job, the protected environment and the deploy role remain deferred.
+
+**SG-07:** **UNMET** and blocking release; the decision is due by 2026-12-04,
+before the 2026-12-06 freeze (the item 2 risk acceptance runs until
+2026-12-18).
+
+**Open:** PORT-005, PORT-006, PORT-007 and PORT-008 before the 2026-12-20
+release; the SG-07 decision by 2026-12-04; weekly base-digest checks on
+2026-11-30, 2026-12-07 and 2026-12-14; SG-07 item 11; Dependabot pull requests
+#270, #282 and #283 (by hand) and #272 and #273 (after the release); the first
+monthly bill and Cognito charge; the deploy freeze on 2026-12-06.
+
 ## SKEL-007 accepted, INFRA-005 open, HARD-002 SG-07 date, status title — 2026-11-28
 
 **Status:** docs only, on branch `docs/record-skel-007-infra-005-2026-11-28`.
@@ -4902,8 +4940,9 @@ release milestone.
 **Current (2026-11-28):** the SG-07 decision by 2026-12-04 (the SG-07 item 2
 risk acceptance runs until 2026-12-18, but a fix found after the freeze cannot
 be deployed without a freeze exception); the deploy freeze on 2026-12-06; then
-PORT-005 to PORT-008 before the 2026-12-20 release. INFRA-005 stays OPEN
-(see the 2026-11-28 entry at the top). The paragraph below is history.
+PORT-005 to PORT-008 before the 2026-12-20 release. INFRA-005 is accepted
+under the reduced scope (2026-11-28, later; see the top entry). The paragraph
+below is history.
 
 INFRA-001 was accepted on 2026-10-12 and ADR-017 (network egress and database
 connectivity) on 2026-10-13. Next, INFRA-002 builds the application tier on that

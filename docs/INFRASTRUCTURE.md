@@ -4405,6 +4405,45 @@ remaining HIGH and MEDIUM finding.
 
 ## Local-credential apply exception
 
+**Amended 2026-11-28 (OWNER DECISION).** This wording is current; the
+original paragraph below is kept as history.
+
+- **Who and how (unchanged):** the only permitted applies are by the project
+  owner from a workstation with their own AWS credentials, following the order
+  in [`infra/README.md`](../infra/README.md). No AWS credentials are stored in
+  GitHub, and CI does not plan or apply.
+- **Scope:** the `infra/bootstrap` and `infra/environments/production` roots.
+  The tiers were applied under this exception by the owner with local
+  credentials, including the database and compute tiers. The dated records
+  are:
+  - [First apply, 2026-10-13](#first-apply-2026-10-13): `infra/bootstrap`,
+    and a targeted production apply of naming, the OIDC plan role, the network,
+    the NAT instance and the data plane;
+  - [First database apply, 2026-10-16](#first-database-apply-2026-10-16): the
+    database tier;
+  - [Migration runner apply, 2026-10-17](#migration-runner-apply-2026-10-17);
+  - [Compute apply and owner API check, 2026-10-20](#compute-apply-and-owner-api-check-2026-10-20):
+    the compute tier (`compute_api`);
+  - later owner applies in the dated sections of this file.
+
+  A complete list of every apply is **NOT verified** here. **ADR-005 gates at
+  those applies:** the database gate condition is recorded as met before the
+  database apply ([ADR-020](adr/ADR-020-production-database-rds-postgresql.md):
+  "Database gate condition met (provider recorded in ADR-020)"), and ADR-005's
+  validation conditions are recorded as unmet. The status of the compute and
+  verification gates at each apply is **NOT verified**.
+- **End condition:** the exception stays in force until a CI-driven apply
+  path exists. That means the deferred remainder of INFRA-005 (a CI plan job
+  from a protected environment, a least-privilege deploy role and a manual
+  approval before apply) or a successor item is accepted. That remainder is
+  deferred past the 2026-12-20 release. Accepting INFRA-005 under its reduced
+  scope does **not** end the exception.
+
+**Original wording (history).** Its end-condition sentences ("Until INFRA-005
+(plan and apply path) is accepted" and "The exception ends when …") and its
+scope sentence ("… and no database or compute resource while the ADR-005 gates
+are open") are **superseded on 2026-11-28** by the amendment above.
+
 Until INFRA-005 (plan and apply path) is accepted, the only permitted applies
 are by the project owner from a workstation with their own AWS credentials,
 following the order in [`infra/README.md`](../infra/README.md). Scope: the

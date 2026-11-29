@@ -963,10 +963,15 @@ of this backlog.
   - Closes the INFRA-001 gaps: TM-IAM-005 protected environments, and TM-DATA-007 plan review, protected production environment and least-privilege deploy role.
   - The local-credential exception, its scope and its end condition are recorded in `docs/INFRASTRUCTURE.md`.
 - **Scope note (2026-10-13):** reduced by owner decision to the documented local-credential exception (about 1 h). The CI plan job, protected environment and deploy role are deferred, so TM-IAM-005 and TM-DATA-007 remain unmet. First apply and image pushes use the owner's local credentials.
-- **Status (2026-11-28): INFRA-005 remains OPEN (not accepted); owner decision pending on the exception's end condition and scope wording.** `docs/INFRASTRUCTURE.md`, "Local-credential apply exception", records the exception, a scope and an end condition, but two open questions block acceptance under the reduced scope:
+- **Status (2026-11-28): INFRA-005 remains OPEN (not accepted); owner decision pending on the exception's end condition and scope wording.** *(Superseded later on 2026-11-28 by the OWNER DECISION below; kept as history.)* `docs/INFRASTRUCTURE.md`, "Local-credential apply exception", records the exception, a scope and an end condition, but two open questions block acceptance under the reduced scope:
   - **(a) End condition:** the exception says "Until INFRA-005 (plan and apply path) is accepted", so accepting INFRA-005 would end the exception while owner applies with local credentials continue.
   - **(b) Scope wording:** the scope says "no database or compute resource while the ADR-005 gates are open", although both the database and the compute tiers were applied under the exception.
   - TM-IAM-005 and TM-DATA-007 remain **UNMET**; the CI plan job, the protected environment and the deploy role stay deferred (2026-10-13 scope note).
+- **OWNER DECISION (2026-11-28, later): INFRA-005 ACCEPTED under the reduced scope** (the documented local-credential exception only), after the exception was amended in `docs/INFRASTRUCTURE.md`, "Local-credential apply exception" (amended 2026-11-28; the original wording is kept there as history):
+  - **End condition (amended):** the exception stays in force until a CI-driven apply path exists, that is, until the deferred remainder of INFRA-005 (CI plan job from a protected environment, least-privilege deploy role, manual approval before apply) or a successor item is accepted. That remainder is deferred past the 2026-12-20 release. Accepting INFRA-005 under its reduced scope does **not** end the exception. This resolves conflict (a).
+  - **Scope (amended):** the `infra/bootstrap` and `infra/environments/production` roots; the database and compute tiers, among others, were applied under the exception by the owner with local credentials (dated records listed in the amended section; a complete list of every apply is **NOT verified**). On the ADR-005 gates, the database gate condition is recorded as met before the database apply (ADR-020), ADR-005's validation conditions are recorded as unmet, and the compute and verification gate status at each apply is **NOT verified**. This resolves conflict (b).
+  - **Still UNMET:** TM-IAM-005 and TM-DATA-007.
+  - **Still deferred:** the CI plan job, the protected environment and the deploy role.
 
 #### INFRA-002 — Deploy frontend, API, queue, worker, object storage, and auth
 
@@ -1610,7 +1615,7 @@ Re-baselined 2026-10-13 (see the deployment calendar in section 2 and [ADR-018](
 1. INFRA-006, then INFRA-007 (application work needed before anything can run on the INFRA-002 infrastructure). In parallel, INFRA-003 (records the database provider) and the owner's first apply of the bootstrap, network and data plane.
 2. INFRA-009 and INFRA-008, then INFRA-012 and the INFRA-002 compute apply. Milestone M1 (authenticated API call live) by Nov 15.
 3. INFRA-010 (milestone M2 by Nov 22), then ADR-019 and INFRA-011 (milestone M3 by Nov 29).
-4. HARD-001 to HARD-004 and the reduced INFRA-005 in week 8; then Phase 7.
+4. HARD-001 to HARD-004 and the reduced INFRA-005 in week 8; then Phase 7. *Superseded for INFRA-005 (2026-11-28):* the reduced INFRA-005 is accepted (OWNER DECISION 2026-11-28, see INFRA-005 above).
 5. After M3 only if time remains: INFRA-013. INFRA-004 and INFRA-014 are out of the minimum live demo.
 
 SKEL-007 (Playwright end-to-end smoke test, P1) is unstarted and remains open.
