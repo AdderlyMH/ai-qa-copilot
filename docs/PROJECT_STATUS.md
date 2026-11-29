@@ -1,5 +1,33 @@
 # Project Status — AI Quality Engineering Copilot
 
+## HARD-005 proposed from the security audit — 2026-11-29
+
+**Status:** docs only, on branch `docs/hard-005-backlog-entry-2026-11-29`. No
+code, infra, workflow, fixture, evidence or test file changed. No apply or
+deploy was done, and no AWS call was made from this change.
+
+- **HARD-005 PROPOSED, NOT accepted** ([BACKLOG](BACKLOG.md), HARD-005): the
+  pre-freeze hardening from the 2026-11-28 security audit. It has six
+  deliverables: ECR retention, quarantine cleanup, optional Cognito MFA,
+  archived SG-07 scan evidence, cost-guardrail records, and state-version
+  retention. The estimate is about 5.5 h. The audit report is kept **outside
+  the repository** and is not committed.
+- **Sequencing rule (2026-11-29):** **no ECR push** happens before HARD-005
+  deliverable (a) is applied. This includes any build from a new base digest
+  found at the 2026-11-30 weekly check. Today, the next push to the `api`
+  repository would expire the deployed 2026-11-07 image, which is also the
+  rollback target (owner's live read, 2026-11-29).
+- **SG-07:** the owner decision is still due by 2026-12-04. This change does
+  not touch it.
+- **`/demo` served (owner's live read, 2026-11-29; not re-checked here):** the
+  `/demo` page is served at a `*.vercel.app` address and on the `www`
+  subdomain of the owner's domain. The domain name stays out of the repository
+  (ADR-022 Decision 4). This confirms audit finding A-04. It supersedes the
+  "NOT verified" in the A-04 line of the 2026-11-28 claims-audit entry below,
+  which is kept as history.
+  - The separate web pull request for A-04 is still pending.
+  - Whether Vercel skips docs-only pushes is **NOT VERIFIED**.
+
 ## Claims audit fixes (audit lens 1) — 2026-11-28 (later)
 
 **Status:** docs only, on branch `docs/audit-claims-fixes-2026-11-28`. No

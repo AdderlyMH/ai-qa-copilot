@@ -1334,6 +1334,65 @@ of this backlog.
   - The INFRA-003 restore test: restore a snapshot into a temporary instance, check it with the migration runner's status action, then delete it.
   - An image rollback demonstration: point the four functions at older image digests, then forward again.
 
+#### HARD-005 — Pre-freeze hardening from the 2026-11-28 security audit
+
+- **Priority:** not set (no owner priority recorded)
+- **Estimate:** about 5.5 h
+- **Dependencies:** HARD-001, HARD-003, INFRA-002, INFRA-003
+- **Source:** a read-only security audit of 2026-11-28. The audit report is kept **outside the repository** and is not committed; only the facts below are cited. The "live reads" are the owner's, made on 2026-11-29 and not re-checked here.
+- **Deliverables** (each checked separately):
+  - **(a) ECR retention.**
+    - **Live read (2026-11-29):** the `api` repository holds 5 images. The deployed `api` image (digest prefix f31929c1, see HARD-002) is the oldest of them, pushed 2026-11-07. The lifecycle policy keeps the 5 most recent images (`tagStatus` any, `imageCountMoreThan` 5). So the next push to the `api` repository would expire the deployed image, which is also the rollback target. The owner's 2026-11-27 read recorded six images (SG-07 register item 2); which image left since then is **NOT VERIFIED**.
+    - **Required:** the policy must not be able to delete a deployed image, either by raising `ecr_images_to_keep` for the production root or by adding a rule that protects deployed images. The variable is declared in `infra/modules/data_plane` (default 5), and no production root file sets it today.
+    - **Evidence:** the live policy text and the image list, read again before the change, and a targeted plan showing only the lifecycle policy changing.
+    - **Sequencing:** no ECR push happens before (a) is applied (PROJECT_STATUS, 2026-11-29).
+    - **NOT VERIFIED, and not to be tested:** whether a running Lambda function survives its image being deleted from ECR.
+  - **(b) Quarantine.**
+    - **Audit finding:** the API role has only `s3:PutObject` on `quarantine/*`. So the compensating delete after a failed database insert is denied and swallowed, and raw uploads are never expired.
+    - **Required:** `s3:DeleteObject` on `quarantine/*`, for the API role only, and/or a lifecycle expiry on `quarantine/`. Add the expiry only after confirming that the parser never needs old objects.
+    - **NOT VERIFIED:** whether exception types other than `DocumentIntakeUnavailable` skip cleanup in `ingestion.py`.
+  - **(c) Cognito owner pool.**
+    - **Live read (2026-11-29):** MFA configuration OFF; deletion protection ACTIVE.
+    - **Required:** `mfa_configuration` OPTIONAL with software-token MFA, the owner enrols TOTP, and a sign-in is tested.
+    - **Not in this item:** MFA ON, because of the risk of locking the owner out through email recovery.
+    - **Plan:** must show an in-place update, not a replacement.
+  - **(d) SG-07 evidence.**
+    - **Required:** archive, in a new dated folder under `docs/evidence/`, the ECR scan-findings JSON for the deployed image digests and a current secret-scanning capture.
+    - **Why:** today the container and secret categories rest on the owner's console reads and the 2026-07-21 capture.
+  - **(e) Cost guardrails.**
+    - **Live read (2026-11-29), AWS budgets:** `monthly-35` (35 USD) and `monthly-50-hard` (50 USD) exist. `monthly-50-hard` has:
+      - two ACTUAL notifications, at more than 80 percent and more than 100 percent;
+      - two email subscribers on each (the addresses are not recorded in the repository);
+      - **no budget actions**, so it alerts and does not stop spend.
+
+      The `monthly-35` notifications and subscribers are **NOT VERIFIED** in this read.
+    - **Live read (2026-11-29), OpenAI:** the project `ai-qa-copilot-production` has:
+      - a project spend limit of 6.00 USD, shown as "Limit enforced" (requests fail when it is reached);
+      - a spend alert at 100 percent;
+      - 0.00 USD spent at the time of the read.
+    - **Required:** record these in `docs/INFRASTRUCTURE.md` as dated reads, and describe `monthly-50-hard` as an alert, not a hard cap.
+  - **(f) State-version retention.**
+    - **Mismatch:** ADR-021 says that noncurrent state versions expire after 30 days. The live read (2026-11-29) shows the state bucket lifecycle rule expiring them after 90 days.
+    - **Required:** correct the ADR wording to the live value, or change the bucket to 30 days and record that change.
+- **Acceptance:**
+  - Each deliverable has dated evidence.
+  - Every apply is a targeted plan whose summary is pasted into its PR and shows only the intended changes.
+  - No image is rebuilt or pushed.
+  - The reading of the HARD-002 rerun rule for infrastructure-only changes is quoted and recorded.
+- **HARD-002 rerun rule, as it reads today:** the OWNER DECISION (2026-11-25) under HARD-002 requires a rerun if "application source, dependencies (`pyproject.toml`, `uv.lock`, `package-lock.json`) or the running images change". It names no infrastructure-only change, either as a trigger or as an exception. So whether deliverables (a), (b), (c) and (f) need a rerun is **NOT VERIFIED** until the owner records a reading.
+- **Out of scope** (candidates only, not approved):
+  - removing `ReadState` from the plan role;
+  - WAF or per-IP rate limits;
+  - Dependabot `npm` and `docker` entries;
+  - a digest check on the compute `image_uris`;
+  - a separate executor security group;
+  - MFA ON.
+- **Known limitations** (to be written into the README and PORT-003 later):
+  - **Shared API throttle:** anonymous traffic can exhaust it and lock out the owner and guests.
+  - **No high availability:** a single AZ and one NAT instance.
+  - **Local-credential applies without plan review:** TM-IAM-005 and TM-DATA-007 remain unmet.
+- **Status (2026-11-29): PROPOSED, NOT accepted.** No deliverable is started, and no apply or deploy was done.
+
 **Phase 6 exit:** The live application is deployed through Terraform, monitored, cost-controlled, and passes the threat-model gates.
 
 ## 10. Phase 7 — Portfolio release
