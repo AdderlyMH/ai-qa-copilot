@@ -1496,6 +1496,7 @@ of this backlog.
   - **Plan summaries in PRs:** whether the targeted plan summaries were pasted into the (a) and (b) PRs is **NOT VERIFIED**. The `docs/INFRASTRUCTURE.md` records are the evidence.
   - The "open item" on the ADR-018 and ADR-020 30-day wording above is superseded: both now carry the 2026-11-30 correction pointer.
   - **README:** the shared API throttle, no high availability and password-only sign-in limitations are in the README's Limitations section (2026-11-30). The others in the list above are not added there by this change.
+- **OWNER DECISION 2026-11-30:** the 2026-11-29 infrastructure-only exemption from the HARD-002 rerun also covers B-01 (API Lambda log format JSON, level INFO). Basis: live check 2026-11-30, 401 on /projects, no authorization_audit= event in /aws/lambda/ai-qa-copilot-production-api.
 
 **Phase 6 exit:** The live application is deployed through Terraform, monitored, cost-controlled, and passes the threat-model gates.
 
