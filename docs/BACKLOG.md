@@ -1445,6 +1445,14 @@ of this backlog.
   - **Known limitation:** owner sign-in is password-only (single owner, self sign-up off; see the list above).
   - **Candidate for later (not approved):** an SRP-based enrolment script, or a change to the client's scopes, followed by OPTIONAL.
 - **Status (2026-11-30):** HARD-005 stays **PROPOSED**. (a) is done; (b) is coded but not applied; (c) is deferred; (d), (e) and (f) are not started.
+- **Update (2026-11-30, deliverable (b) applied; owner-run, not re-checked here):** deliverable (b) is **APPLIED and verified live**, for the grant only. Evidence is in `docs/INFRASTRUCTURE.md`, "Quarantine delete grant apply, 2026-11-30 (HARD-005 b)".
+  - **Plan:** a targeted plan from `main` on `module.data_plane.aws_iam_role_policy.function` showed "0 to add, 1 to change, 0 to destroy". Only the `api` role policy changed, in place, by adding the statement `DeleteQuarantine`. The other roles' policies and all other statements were unchanged.
+  - **Apply:** "Apply complete! Resources: 0 added, 1 changed, 0 destroyed."
+  - **Live re-read:** exactly one statement has Sid `DeleteQuarantine`: Action `s3:DeleteObject`, Effect Allow, on the data bucket's `quarantine/*`.
+  - **Drift check:** a plain plan afterwards showed "No changes. Your infrastructure matches the configuration."
+  - **NOT VERIFIED live:** the compensating delete itself (a failed database insert after the quarantine write) was not exercised. Only the grant is verified.
+  - **Unchanged:** there is no expiry rule, so raw uploads are retained indefinitely, as recorded above.
+  - **Status:** HARD-005 stays **PROPOSED**. (a) and (b) are done; (c) is deferred; (d), (e) and (f) are not done.
 
 **Phase 6 exit:** The live application is deployed through Terraform, monitored, cost-controlled, and passes the threat-model gates.
 
