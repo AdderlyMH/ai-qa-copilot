@@ -1,5 +1,34 @@
 # Project Status — AI Quality Engineering Copilot
 
+## HARD-005 accepted, closeouts — 2026-11-30
+
+**Status:** docs only, on branch
+`docs/hard-005-acceptance-and-closeouts-2026-11-30`. No code, infra,
+workflow, fixture, evidence or `apps/web` file changed. No apply, build, push
+or deploy was run from this change. The reads are the owner's, not re-checked
+here.
+
+- **HARD-005 ACCEPTED, (c) DEFERRED** (OWNER DECISION 2026-11-30, owner
+  amendment). (a), (b), (d), (e) and (f) have dated evidence; "accepted" means
+  the amended acceptance was applied, not that every deliverable was done.
+  Whether plan summaries were pasted into the (a) and (b) PRs is
+  **NOT VERIFIED**. Details: [BACKLOG](BACKLOG.md), HARD-005.
+- **ADR-018 and ADR-020:** each now carries a dated pointer to the ADR-021
+  correction (90 days, not 30). ADR-019's 30-day line is unchanged.
+- **SG-07 register item 10: CLOSED** (owner-read evidence). The "Deploy owner
+  app" run #4 log (2026-11-16) shows Next.js 16.4.5. The run is identified by
+  date and duration, not by a run number or SHA in the log view. The
+  static-export reasoning stays **NOT verified**.
+- **Base digest, 2026-11-30:** the tag resolves to the rejected `50ce5712…`;
+  no build; the pin stays `00632c00…`.
+- **README Limitations:** the /demo copy limitation, the shared API throttle,
+  no high availability and password-only owner sign-in. The /demo note is
+  also in PORT-003 and PORT-008; the PORT-008 checklist gains the README
+  SG-07 and gate-row check and a top-to-bottom read of the SG-07 register.
+- **Remaining:** PORT-007, PORT-006, PORT-005, PORT-008; base-digest checks
+  2026-12-07 and 2026-12-14; freeze 2026-12-06; release 2026-12-20.
+  Post-release candidates: MFA enrolment, and the /demo copy fix.
+
 ## HARD-005 (e) and (f) done as records — 2026-11-30
 
 **Status:** docs only, on branch `docs/hard-005-e-f-records-2026-11-30`. No

@@ -210,6 +210,16 @@ rows are copied from the evaluation report. The SG-07 row also carries the
   out of the production scope (ADR-018).
 - Compute and the NAT instance run in one Availability Zone (accepted by the
   owner on 2026-10-13).
+- No high availability: a single Availability Zone and one NAT instance.
+- Shared API throttle: anonymous traffic can exhaust it and lock out the owner
+  and guests.
+- Owner sign-in is password-only (single owner, self sign-up off; optional MFA
+  is deferred, HARD-005 (c)).
+- The public /demo page of the showcase site describes the designed pipeline
+  (retrieval and restricted execution steps); both are implemented in code but
+  disabled in production. The page states it is a static demo from synthetic
+  data with no backend. Copy fix deferred past the release (editing
+  `apps/web/src` is a NOT VERIFIED case for the HARD-002 rerun rule).
 - The Cognito prefix-domain charge is unconfirmed until the first monthly bill.
 - The API role has no `s3:DeleteObject` for orphan cleanup (INFRA-006
   follow-up).

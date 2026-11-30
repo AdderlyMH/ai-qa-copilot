@@ -1479,6 +1479,23 @@ of this backlog.
     - **"No image is rebuilt or pushed":** no build or push is recorded for HARD-005. The last recorded push is 2026-11-27, before HARD-005.
     - **"The rerun-rule reading is quoted and recorded":** recorded as the OWNER DECISION of 2026-11-29 above.
     - **Open items that do not block these deliverables:** raw uploads are retained indefinitely, owner sign-in is password-only, and the ADR-018 and ADR-020 30-day wording is uncorrected.
+- **OWNER DECISION (2026-11-30): HARD-005 ACCEPTED with deliverable (c) DEFERRED (owner amendment).** The PROPOSED status lines above are kept as history.
+  - **Meaning:** "accepted" means the amended acceptance was applied. It does not mean every deliverable was done: (c) was not.
+  - **Dated evidence, per deliverable:**
+    - (a) ECR retention: `docs/INFRASTRUCTURE.md`, "ECR retention apply, 2026-11-29 (HARD-005 a)" (targeted plan, apply, live re-read, no-drift plan).
+    - (b) quarantine delete grant: `docs/INFRASTRUCTURE.md`, "Quarantine delete grant apply, 2026-11-30 (HARD-005 b)" (the same four records; the compensating delete itself was not exercised live).
+    - (d) SG-07 scan evidence: `docs/evidence/sg-07-scan-2026-11-30/`.
+    - (e) cost guardrails: `docs/INFRASTRUCTURE.md`, "Cost guardrails read, 2026-11-29 (HARD-005 e)".
+    - (f) state-version retention: the 2026-11-30 correction in ADR-021, with pointers in ADR-018 and ADR-020 (2026-11-30).
+  - **(c) DEFERRED, reasons:**
+    - with MFA OPTIONAL, managed login does not prompt enrolment;
+    - enrolment needs an access token with `aws.cognito.signin.user.admin`, which the web client does not obtain;
+    - OPTIONAL without an enrolled device changes nothing.
+  - **Known limitation:** owner sign-in is password-only (single owner, self sign-up off).
+  - **Candidate after release (not approved):** an SRP-based enrolment script or a client scope change, then OPTIONAL.
+  - **Plan summaries in PRs:** whether the targeted plan summaries were pasted into the (a) and (b) PRs is **NOT VERIFIED**. The `docs/INFRASTRUCTURE.md` records are the evidence.
+  - The "open item" on the ADR-018 and ADR-020 30-day wording above is superseded: both now carry the 2026-11-30 correction pointer.
+  - **README:** the shared API throttle, no high availability and password-only sign-in limitations are in the README's Limitations section (2026-11-30). The others in the list above are not added there by this change.
 
 **Phase 6 exit:** The live application is deployed through Terraform, monitored, cost-controlled, and passes the threat-model gates.
 
@@ -1524,6 +1541,7 @@ of this backlog.
   - The production model (B1/v1, `gpt-5.6-terra`) was never benchmarked.
 
   The earlier "NOT Accepted" status line above is kept as history.
+- **Note (2026-11-30), /demo limitation:** The public /demo page of the showcase site describes the designed pipeline (retrieval and restricted execution steps); both are implemented in code but disabled in production. The page states it is a static demo from synthetic data with no backend. Copy fix deferred past the release (editing `apps/web/src` is a NOT VERIFIED case for the HARD-002 rerun rule). PORT-003's acceptance is unchanged.
 
 #### PORT-004 — Create public demo scenario and reset process
 
@@ -1575,6 +1593,10 @@ of this backlog.
 - **Dependencies:** PORT-001 through PORT-007
 - **Deliverable:** Final checklist and defects.
 - **Acceptance:** P0 defects are closed; limitations are explicit; repository is clean.
+- **Note (2026-11-30), /demo limitation:** The public /demo page of the showcase site describes the designed pipeline (retrieval and restricted execution steps); both are implemented in code but disabled in production. The page states it is a static demo from synthetic data with no backend. Copy fix deferred past the release (editing `apps/web/src` is a NOT VERIFIED case for the HARD-002 rerun rule).
+- **Checklist additions (2026-11-30):**
+  - The README's SG-07 row and gate-table rows must equal `docs/EVALUATION_REPORT.md`.
+  - Read the SG-07 disposition register (`docs/INFRASTRUCTURE.md`) top to bottom for superseded wording.
 
 **Phase 7 exit:** Public live demo, repository, video, case study, and evidence-backed application materials are released.
 
