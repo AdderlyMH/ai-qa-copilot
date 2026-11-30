@@ -1400,6 +1400,12 @@ of this backlog.
   - **No high availability:** a single AZ and one NAT instance.
   - **Local-credential applies without plan review:** TM-IAM-005 and TM-DATA-007 remain unmet.
 - **Status (2026-11-29): PROPOSED, NOT accepted.** No deliverable is started, and no apply or deploy was done.
+- **Update (2026-11-29, later):**
+  - **OWNER DECISION (2026-11-29), HARD-002 rerun rule:** the HARD-005 changes (ECR lifecycle policy, quarantine bucket policy and lifecycle, Cognito MFA setting, ADR wording) are infrastructure and documentation only. They change no application source, no dependency file and no running image, so they do not trigger the 2026-11-25 HARD-002 rerun rule. If any HARD-005 change alters a running image or a dependency, the rerun is required. This records the reading that the "HARD-002 rerun rule, as it reads today" line above left NOT VERIFIED.
+  - **Deliverable (a): code changed, NOT applied, NOT verified live.** On branch `infra/ecr-keep-10-hard-005-a`, the production root passes `ecr_images_to_keep = 10` to the `data_plane` module. The module declares the variable with a default of 5 and no validation, and it is used only by the four function repositories' lifecycle policy. The `migrate` repository has its own `images_to_keep` in `infra/modules/migration` and is unchanged.
+    - **Live read (2026-11-29, owner-run; not re-checked here), before the change:** five images in the `api` repository; the deployed `api` image (digest prefix f31929c1) is the oldest, pushed 2026-11-07; nothing has been pushed since 2026-11-27; the policy keeps 5.
+    - **Push rule:** the no-ECR-push rule stays in force until the apply is done and re-read live.
+  - **Status:** unchanged, still PROPOSED. On deliverable (a), the "No deliverable is started" line above is superseded: the code change is made, but nothing is applied.
 
 **Phase 6 exit:** The live application is deployed through Terraform, monitored, cost-controlled, and passes the threat-model gates.
 

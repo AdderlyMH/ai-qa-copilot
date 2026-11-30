@@ -296,6 +296,8 @@ module "data_plane" {
   # null while demo_cdn_enabled is false: a known value, so the demo bucket
   # policy is fully known at plan time and has no CloudFront statement.
   demo_cloudfront_distribution_arn = var.demo_cdn_enabled ? module.compute_api.demo_distribution_arn : null
+  # Keeps the deployed image and rollback target inside the retained set (HARD-005 a).
+  ecr_images_to_keep = 10
 }
 
 module "migration" {
