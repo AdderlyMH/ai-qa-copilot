@@ -102,8 +102,8 @@
     },
     {
       "path": "docs/BACKLOG.md",
-      "bytes": 180177,
-      "sha256": "f5c438f5d7fee00e20c5fc9c04af935e1b29aa83ef9689a0298b97cc0c12769b"
+      "bytes": 182895,
+      "sha256": "3b24d17c7d11af7bbb5a7e36d3aff8002b464f7f518e3ae46c56260cc3db3b96"
     },
     {
       "path": "docs/C1_EVALUATION_RUNBOOK.md",
@@ -142,8 +142,8 @@
     },
     {
       "path": "docs/INFRASTRUCTURE.md",
-      "bytes": 302445,
-      "sha256": "7198bc4d8046800d3ca3deaeec5a9524e955be6e76ea2e6282b72c513d39a21f"
+      "bytes": 304134,
+      "sha256": "a1167c87c2be910b750db1f356cebf68140aa2e67c1482e6a0af3c2a496ef991"
     },
     {
       "path": "docs/LOCAL_DEVELOPMENT.md",
@@ -172,8 +172,8 @@
     },
     {
       "path": "docs/PROJECT_STATUS.md",
-      "bytes": 299916,
-      "sha256": "f9d681f0f18a4cb60d28f727864de4961e9c2f84341de057b876af36e27b46ba"
+      "bytes": 301510,
+      "sha256": "f15463caeb093715566c11e991c4200a597c8a4acaa1456b590e4e455461dcb3"
     },
     {
       "path": "docs/REPOSITORY_GOVERNANCE.md",
@@ -297,8 +297,8 @@
     },
     {
       "path": "docs/adr/ADR-021-parser-database-credential.md",
-      "bytes": 6715,
-      "sha256": "7eb1e4e3bbaf7ec17752aef29251c44cca3535358a8aaeee8cf8db8031cc7c73"
+      "bytes": 7309,
+      "sha256": "18b6a802522d9b2ef9c232980bdd2c8f603577b0fa7af0953497c6bc315514eb"
     },
     {
       "path": "docs/adr/ADR-022-owner-app-frontend-host.md",

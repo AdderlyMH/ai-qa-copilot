@@ -1460,6 +1460,25 @@ of this backlog.
   - **Secret scanning: DONE.** A 2026-11-30 capture of the repository's Advanced Security settings shows Secret Protection enabled and Push protection On. It shows the configuration, not the alert list; whether any secret-scanning alert is open is **NOT VERIFIED**.
   - **SG-07:** the status is unchanged. The register's status text now points to the archive instead of "pending archive".
   - **Status:** HARD-005 stays **PROPOSED**. (a), (b) and (d) are done; (c) is deferred; (e) and (f) are not done.
+- **Update (2026-11-30, deliverables (e) and (f) done as records; no apply, no infra change):**
+  - **(e) DONE:** the owner's 2026-11-29 reads are recorded in `docs/INFRASTRUCTURE.md`, "Cost guardrails read, 2026-11-29 (HARD-005 e)".
+    - `monthly-50-hard` has ACTUAL notifications at greater than 80 and 100 percent, both OK, each with two email subscribers, and no budget actions. So it is an alert, not a hard cap.
+    - The `monthly-35` notifications and subscribers are **NOT VERIFIED** in that read.
+    - The OpenAI project limit is 6.00 USD, enforced, with an alert at 100 percent and 0.00 USD spent. It is the only enforced spend cap found. Rate limits and the model allow-list are **NOT VERIFIED**.
+  - **(f) DONE:** ADR-021 keeps its 30-day sentence and adds the dated correction. The live state-bucket rule expires noncurrent versions after 90 days, matching the bootstrap default. The 30-day figure was a factual error, not a decision change. After a manual parser-credential rotation, old values stay readable in noncurrent state versions for up to about 90 days.
+    - ADR-018 (Decision, parser database credential) and ADR-020 (pre-approved fallback) repeat the 30-day figure. They were outside this change's allowed files and are not corrected yet.
+  - **Deliverables:** (a), (b), (d), (e) and (f) are done; (c) is deferred. HARD-005 is complete except (c).
+  - **Status:** still **PROPOSED**; **owner acceptance pending**. The evidence the owner would weigh against the acceptance criteria:
+    - **"Each deliverable has dated evidence":**
+      - (a) ECR retention apply, 2026-11-29: plan, apply, live re-read and a no-drift plan;
+      - (b) quarantine delete grant apply, 2026-11-30: the same four records, but the compensating delete was not exercised live;
+      - (d) `docs/evidence/sg-07-scan-2026-11-30/`;
+      - (e) and (f) the 2026-11-29 reads recorded on 2026-11-30;
+      - (c) has no evidence because it is deferred. Accepting HARD-005 without it would need an owner amendment.
+    - **"Every apply is a targeted plan whose summary is pasted into its PR and shows only the intended changes":** the targeted plan summaries for (a) and (b) are recorded in `docs/INFRASTRUCTURE.md`. Whether they were pasted into the PRs is **NOT VERIFIED** here.
+    - **"No image is rebuilt or pushed":** no build or push is recorded for HARD-005. The last recorded push is 2026-11-27, before HARD-005.
+    - **"The rerun-rule reading is quoted and recorded":** recorded as the OWNER DECISION of 2026-11-29 above.
+    - **Open items that do not block these deliverables:** raw uploads are retained indefinitely, owner sign-in is password-only, and the ADR-018 and ADR-020 30-day wording is uncorrected.
 
 **Phase 6 exit:** The live application is deployed through Terraform, monitored, cost-controlled, and passes the threat-model gates.
 

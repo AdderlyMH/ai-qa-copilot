@@ -38,6 +38,7 @@ These are recorded readings, not a verdict. The memory cost of IAM authenticatio
 ## Consequences
 
 - **Accepted exposure (ADR-018):** the parser's database URL, including its password, is stored in Terraform state (S3 state bucket, SSE-S3, versioned, noncurrent versions expire after 30 days) and in the Lambda function configuration. The provider marks the data source value sensitive, so plans redact it; state does not.
+  - *Correction 2026-11-30: the live value is 90 days, matching the bootstrap default; the 30-day figure was a factual error, not a decision change.* The owner's live read on 2026-11-29 showed the state bucket lifecycle rule `expire-noncurrent-state-versions` expiring noncurrent versions after 90 days and aborting incomplete multipart uploads after 7 days. That matches the `infra/bootstrap` default `noncurrent_version_retention_days = 90`. **Consequence:** after a manual rotation of the parser credential, the old values stay readable in noncurrent state versions for up to about 90 days.
 - Rotation is manual: run `create_parser_user` with `"rotate": true`, then re-apply the compute module so the parser gets the new URL. Warm parser environments keep the old password until they are replaced.
 - The parser still passes the ADR-009 runtime check: `DATABASE_URL` is not one of the credential variables that check forbids.
 - If the parser role is compromised, the attacker can read and change parser job state and insert evidence rows, but cannot read projects, findings, approvals or results, cannot delete rows and cannot change the schema.

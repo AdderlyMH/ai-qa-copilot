@@ -2635,6 +2635,39 @@ statement in `infra/modules/data_plane`.
 - **No expiry rule:** there is none on `quarantine/` (owner decision
   2026-11-30), so raw uploads are retained indefinitely.
 
+## Cost guardrails read, 2026-11-29 (HARD-005 e)
+
+Live reads by the owner on 2026-11-29; not re-checked here. A record only:
+nothing was applied or changed. Both budgets stay outside Terraform (see "Found
+today (owner-read, 2026-11-12)" under HARD-003 alarms).
+
+- **AWS budgets:** `monthly-35` (35 USD) and `monthly-50-hard` (50 USD) exist.
+  - `monthly-50-hard` has two ACTUAL notifications, at greater than 80 percent
+    and greater than 100 percent. Both were in state OK at the time of the
+    read.
+  - Each of those notifications goes to two email subscribers. The addresses
+    are not recorded here.
+  - `monthly-50-hard` has **no budget actions**, so it alerts and does not stop
+    spend.
+  - The `monthly-35` notifications and subscribers are **NOT VERIFIED** in this
+    read. The 2026-11-12 read recorded them, but they were not re-read on
+    2026-11-29.
+- **OpenAI project `ai-qa-copilot-production`:**
+  - a project spend limit of 6.00 USD, shown as "Limit enforced" (requests
+    fail when it is reached), resetting in 2 days at the time of the read;
+  - one spend alert at 100 percent (6 USD);
+  - 0.00 USD spent at the time of the read.
+
+  The project's rate limits and model allow-list are **NOT VERIFIED**.
+- **What these controls do:**
+  - **`monthly-50-hard` is an alert, not a hard cap.** Despite its name, it
+    sends email and does not stop spend.
+  - **The 6 USD OpenAI project limit is the only enforced spend cap found.** It
+    covers OpenAI usage in that project only, not AWS charges.
+  - Older wording that calls 50 USD a "hard limit" (the project charter's
+    budget target and ADR-022's context) describes the budget target, not an
+    enforced cap.
+
 ## CloudFront verification declined; guest demo host, 2026-10-21
 
 Owner decision, documentation only: no Terraform, tfvars or AWS change. The
