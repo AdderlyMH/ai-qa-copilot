@@ -7,7 +7,7 @@ An AI quality-engineering copilot that analyzes requirements and OpenAPI specs, 
 > - **Live:** a static guest demo snapshot, and an owner app with Cognito sign-in, synthetic-text analysis with OpenAI and Markdown/text upload with a visible status ([ADR-018](docs/adr/ADR-018-production-composition-lambda-runtime-and-secrets.md) production scope; [project status](docs/PROJECT_STATUS.md)).
 > - **Disabled on purpose:** restricted execution, production retrieval and indexing, and Anthropic Claude in production ([ADR-018](docs/adr/ADR-018-production-composition-lambda-runtime-and-secrets.md), owner decision 2026-10-13).
 > - **Evaluation limit:** the development split cannot measure model accuracy: in 59 of 60 cases the model-visible inputs do not identify the expected answer ([ADR-015](docs/adr/ADR-015-informed-baseline-development-comparison.md), amendment of 2026-10-05).
-> - **SG-07 (owner decision, 2026-11-29):** SG-07 is NOT met by the gate's literal text: one dev-only High (item 11, zod) is accepted, not resolved. Every other finding is dispositioned. The owner accepts this exception and does not treat it as blocking the 2026-12-20 release (OWNER DECISION 2026-11-29). Container and secret scan evidence is still pending archive (HARD-005 deliverable (d)). On 2026-11-29 the register rule was also aligned with the gate text: Critical and High findings block release, and Medium and Low findings need a documented disposition. The two Medium container findings on the deployed images (SG-07 item 2) are an accepted risk until 2027-01-15 ([SG-07 disposition register](docs/INFRASTRUCTURE.md#sg-07-disposition-register); [project status](docs/PROJECT_STATUS.md)).
+> - **SG-07 (owner decision, 2026-11-29):** SG-07 is NOT met by the gate's literal text: one dev-only High (item 11, zod) is accepted, not resolved. Every other finding is dispositioned. The owner accepts this exception and does not treat it as blocking the 2026-12-20 release (OWNER DECISION 2026-11-29). Container and secret scan evidence was archived on 2026-11-30 ([evidence](docs/evidence/sg-07-scan-2026-11-30/README.md); HARD-005 deliverable (d), owner-run). On 2026-11-29 the register rule was also aligned with the gate text: Critical and High findings block release, and Medium and Low findings need a documented disposition. The two Medium container findings on the deployed images (SG-07 item 2) are an accepted risk until 2027-01-15 ([SG-07 disposition register](docs/INFRASTRUCTURE.md#sg-07-disposition-register); [project status](docs/PROJECT_STATUS.md)).
 > - **HARD-002** (the threat-model verification matrix) was run on 2026-11-20 and **accepted** by the owner on 2026-11-21 under the owner amendment of 2026-11-13. "Accepted" means the amended acceptance was applied, not that all gates passed: SG-02, the SG-03 allowed path and SG-08 are **unmet**, as is the EVAL-007 clause. SG-07 was unmet in the run; its 2026-11-29 status is above ([BACKLOG](docs/BACKLOG.md), HARD-002; [Security](#security)).
 
 ## Problem
@@ -152,7 +152,7 @@ table is copied from the
 | SG-04 | 27/27 tests, tests pass on the run commit |
 | SG-05 | 128/128 tests, tests pass on the run commit |
 | SG-06 | Partial: 33/33 tests, db-check 151, 0 canary matches; history, image-layer and log scans NOT RUN |
-| SG-07 | UNMET in the 2026-11-20 run while SG-07 item 2 was open; 0 findings at blocking scanner levels. Since 2026-11-29: NOT met by the gate's literal text (one dev-only High, item 11, accepted, not resolved); every other finding dispositioned; owner exception, not treated as blocking the 2026-12-20 release (OWNER DECISION 2026-11-29); scan evidence pending archive (HARD-005 (d)) |
+| SG-07 | UNMET in the 2026-11-20 run while SG-07 item 2 was open; 0 findings at blocking scanner levels. Since 2026-11-29: NOT met by the gate's literal text (one dev-only High, item 11, accepted, not resolved); every other finding dispositioned; owner exception, not treated as blocking the 2026-12-20 release (OWNER DECISION 2026-11-29); scan evidence archived 2026-11-30 ([evidence](docs/evidence/sg-07-scan-2026-11-30/README.md)) |
 | SG-08 | UNMET; 29 contract tests with no failures |
 | EVAL-007 clause | UNMET |
 
@@ -166,16 +166,20 @@ rows are copied from the evaluation report. The SG-07 row also carries the
   (item 11, zod) is accepted, not resolved. Every other finding is
   dispositioned. The owner accepts this exception and does not treat it as
   blocking the 2026-12-20 release (OWNER DECISION 2026-11-29). Container and
-  secret scan evidence is still pending archive (HARD-005 deliverable (d)).
+  secret scan evidence was archived on 2026-11-30
+  ([evidence](docs/evidence/sg-07-scan-2026-11-30/README.md); HARD-005
+  deliverable (d), owner-run).
 - **Register rule:** on 2026-11-29 the SG-07 register rule was aligned with
   the gate text. Critical and High findings block release; Medium and Low
   findings need a documented disposition. The gate text itself is unchanged.
 - **Item 2:** risk-accepted until 2027-01-15.
 - **Item 11:** a High, development-only `zod` finding, accepted and not
   resolved.
-- **Evidence still owed:** the container and secret categories still rest on
-  the owner's console reads and the 2026-07-21 capture until HARD-005 (d) is
-  done.
+- **Evidence (updated 2026-11-30):** the container category rests on the
+  archived ECR scan results for the four deployed digests (MEDIUM 2 each, no
+  High or Critical), and the secret category on the archived settings
+  capture. Both are owner-run
+  ([evidence](docs/evidence/sg-07-scan-2026-11-30/README.md)).
 - **Still unmet:** SG-02, the SG-03 allowed path, SG-08 and the EVAL-007
   clause.
 
