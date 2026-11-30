@@ -1285,6 +1285,13 @@ of this backlog.
   - **ECR push rule:** the rule of 2026-11-18 ("no push unless a deploy replaces the running set") is superseded by the 2026-11-25 decision: one push, and deploy only if the scan is clean.
 - **Note (2026-11-27):** the 2026-11-25 rerun clarification above applies unchanged; the 2026-11-27 revert of the base pin needs no rerun by itself, and any deploy of new images needs one.
 - **Update (2026-11-28), SG-07 result line of the 2026-11-13 amendment:** the date in "unmet while SG-07 item 2 stays open (accepted until 2026-12-04)" predates the OWNER DECISION of 2026-11-27, which extended the SG-07 item 2 risk acceptance to **2026-12-18** (`docs/INFRASTRUCTURE.md`, SG-07 register item 2). SG-07 remains **UNMET** while item 2 stays open. The 2026-11-13 line is kept as history.
+- **Update (2026-11-29), SG-07 result line:** the owner's decisions of 2026-11-29 are recorded in `docs/INFRASTRUCTURE.md`, "SG-07 disposition register".
+  - **Register rule:** aligned with the gate text. Critical and High findings block release; Medium and Low findings need a documented disposition.
+  - **Item 2:** the acceptance runs to 2027-01-15.
+  - **Item 11:** a High finding, dev-only, accepted and not resolved.
+  - **SG-07 status:** "SG-07 is NOT met by the gate's literal text: one dev-only High (item 11, zod) is accepted, not resolved. Every other finding is dispositioned. The owner accepts this exception and does not treat it as blocking the 2026-12-20 release (OWNER DECISION 2026-11-29). Container and secret scan evidence is still pending archive (HARD-005 deliverable (d))."
+  - **Still UNMET:** SG-02, the SG-03 allowed path, SG-08 and the EVAL-007 clause.
+  - **Kept as history:** the 2026-11-20 run result (SG-07 UNMET while item 2 was open), the 2026-11-21 acceptance and the 2026-11-28 update above.
 
 #### HARD-003 — Configure alarms, quotas, budgets, and circuit breakers
 
@@ -1359,6 +1366,7 @@ of this backlog.
   - **(d) SG-07 evidence.**
     - **Required:** archive, in a new dated folder under `docs/evidence/`, the ECR scan-findings JSON for the deployed image digests and a current secret-scanning capture.
     - **Why:** today the container and secret categories rest on the owner's console reads and the 2026-07-21 capture.
+    - **Update (2026-11-29):** the SG-07 status recorded by the owner on 2026-11-29 ends: "Container and secret scan evidence is still pending archive (HARD-005 deliverable (d))." So that status waits on this deliverable (`docs/INFRASTRUCTURE.md`, "SG-07 disposition register"). HARD-005's status is unchanged.
   - **(e) Cost guardrails.**
     - **Live read (2026-11-29), AWS budgets:** `monthly-35` (35 USD) and `monthly-50-hard` (50 USD) exist. `monthly-50-hard` has:
       - two ACTUAL notifications, at more than 80 percent and more than 100 percent;

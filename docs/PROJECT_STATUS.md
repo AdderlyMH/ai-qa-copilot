@@ -1,5 +1,58 @@
 # Project Status — AI Quality Engineering Copilot
 
+## SG-07 register rule aligned with the gate text, items 2 and 11 decided — 2026-11-29 (later)
+
+**Status:** docs only, on branch `docs/sg-07-decision-2026-11-29`. No code,
+infra, workflow, fixture, evidence, test, ADR, THREAT_MODEL or `apps/web`
+file changed. No apply, deploy, push or AWS call was made.
+
+- **OWNER DECISIONS (2026-11-29)**, all in
+  [INFRASTRUCTURE](INFRASTRUCTURE.md), "SG-07 disposition register":
+  1. **Register rule (a change of the register's rule):** Critical and High
+     findings block release; Medium and Low findings need a documented
+     disposition. This aligns the register with the SG-07 gate text in
+     THREAT_MODEL section 14, which is unchanged. The stricter rule (an
+     accepted risk blocks release until closed) dated from 2026-10-20, when
+     item 2 still carried HIGH findings. It is kept as history, marked
+     superseded.
+  2. **Item 11** (`zod`, GHSA-mrhx-c7xc-m3w5, high, dev-only under
+     `eslint-plugin-react-hooks`) is accepted as dev-only, with no bump.
+     - **Reasons:** it is not in the production build or the owner-app
+       export, and `npm audit --omit=dev` reports 0. A lockfile bump would
+       change `package-lock.json`, which is a HARD-002 rerun trigger.
+     - **Revisit:** when `eslint-plugin-react-hooks` allows a fixed `zod`.
+     - **What it is:** a High finding **accepted, not resolved**.
+  3. **Item 2:** the acceptance of CVE-2026-76781 (`libxml2`) and
+     CVE-2026-114406 (`ca-certificates`) on the running 2026-11-07 images
+     moves from 2026-12-18 to **2027-01-15**.
+     - Weekly checks continue.
+     - Any deploy of new images needs a HARD-002 rerun.
+     - The package-update fallback stays **NOT decided and NOT verified**.
+     - The two Mediums are dispositioned and no longer block release.
+  4. **SG-07 status:** "SG-07 is NOT met by the gate's literal text: one
+     dev-only High (item 11, zod) is accepted, not resolved. Every other
+     finding is dispositioned. The owner accepts this exception and does not
+     treat it as blocking the 2026-12-20 release (OWNER DECISION 2026-11-29).
+     Container and secret scan evidence is still pending archive (HARD-005
+     deliverable (d))."
+  5. **Release:** the item 11 exception is the owner's and is not the register
+     rule's result. Under the rule, a High finding blocks release.
+- **Register rows, also on 2026-11-29:**
+  - **Item 6:** closed for the four deployed functions, on item 7's recorded
+    text (pypdf 6.21.4, later than 6.21.2, verified in the images, with item 7
+    closed).
+  - **Item 10:** dispositioned as a Medium, not closed. Whether the owner app
+    was redeployed from `main` after the `next` 16.4.5 bump is **NOT
+    VERIFIED**.
+- **Still UNMET:** SG-02, the SG-03 allowed path, SG-08 and the EVAL-007
+  clause. HARD-002 was accepted under the amendment, which means the amended
+  acceptance was applied, not that all gates passed.
+- **Remaining pre-freeze work:**
+  - HARD-005 deliverables (a) to (f); no ECR push before (a) is applied.
+  - The `/demo` copy question (A-04, separate web pull request).
+  - Weekly base-digest checks on 2026-11-30, 2026-12-07 and 2026-12-14.
+  - The deploy freeze on 2026-12-06, then the release on 2026-12-20.
+
 ## HARD-005 proposed from the security audit — 2026-11-29
 
 **Status:** docs only, on branch `docs/hard-005-backlog-entry-2026-11-29`. No
