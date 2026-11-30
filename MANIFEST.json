@@ -82,8 +82,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 17341,
-      "sha256": "4f453f5563150af1191ccf936e157dce1d8dc197a64754c02635bcbe848888c4"
+      "bytes": 17987,
+      "sha256": "71982826ac5d8d6e69c3880672d69fff5eea8ddb82d57b87733dd7074445b462"
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -102,8 +102,8 @@
     },
     {
       "path": "docs/BACKLOG.md",
-      "bytes": 182895,
-      "sha256": "3b24d17c7d11af7bbb5a7e36d3aff8002b464f7f518e3ae46c56260cc3db3b96"
+      "bytes": 185953,
+      "sha256": "4c39a976338e1c97c71d5b330995725d219e4620e6ddce4ebad298cbc61b0550"
     },
     {
       "path": "docs/C1_EVALUATION_RUNBOOK.md",
@@ -142,8 +142,8 @@
     },
     {
       "path": "docs/INFRASTRUCTURE.md",
-      "bytes": 304134,
-      "sha256": "a1167c87c2be910b750db1f356cebf68140aa2e67c1482e6a0af3c2a496ef991"
+      "bytes": 305321,
+      "sha256": "722dc670f062d2c2caf95a7b1db4061e705eeb3dd001d0e46dbb2bb6cf7dfb87"
     },
     {
       "path": "docs/LOCAL_DEVELOPMENT.md",
@@ -172,8 +172,8 @@
     },
     {
       "path": "docs/PROJECT_STATUS.md",
-      "bytes": 301510,
-      "sha256": "f15463caeb093715566c11e991c4200a597c8a4acaa1456b590e4e455461dcb3"
+      "bytes": 303225,
+      "sha256": "012739a739e6c515ca9e560085db410bf57db7159262ef7da080db29b8d0a17a"
     },
     {
       "path": "docs/REPOSITORY_GOVERNANCE.md",
@@ -282,8 +282,8 @@
     },
     {
       "path": "docs/adr/ADR-018-production-composition-lambda-runtime-and-secrets.md",
-      "bytes": 28294,
-      "sha256": "ef1e11c5ac07de89588524a99c94510f5ca99c351cc7590e0a009e9f85b565ec"
+      "bytes": 28484,
+      "sha256": "31eaa40a84876796cbf92af23c9580275e60917a4cabf7dc239904ffb39fc312"
     },
     {
       "path": "docs/adr/ADR-019-guest-demo-snapshot.md",
@@ -292,8 +292,8 @@
     },
     {
       "path": "docs/adr/ADR-020-production-database-rds-postgresql.md",
-      "bytes": 19523,
-      "sha256": "6cefc3bd1ec143a125203283e13db7d4932e72489b16f143b0785783da66a7b0"
+      "bytes": 19713,
+      "sha256": "4f2f7bf9057195f62789946865b1631d68ec27c787605f63ad898147c7caccc2"
     },
     {
       "path": "docs/adr/ADR-021-parser-database-credential.md",
