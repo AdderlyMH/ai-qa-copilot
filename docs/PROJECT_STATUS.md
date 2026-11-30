@@ -1,5 +1,41 @@
 # Project Status — AI Quality Engineering Copilot
 
+## HARD-005 (b) quarantine delete, code change only; (c) deferred — 2026-11-30
+
+**Status:** code and docs on branch `infra/hard-005-b-c-quarantine-mfa`.
+**NOT applied:** no `terraform plan` or apply was run, no AWS call was made,
+and no image was built or pushed. No application code changed.
+
+- **(b) Quarantine:** the API role gets `s3:DeleteObject` on `quarantine/*`
+  only (statement `DeleteQuarantine`), so the compensating delete after a
+  failed database insert is no longer denied. A new contract test pins the
+  scope.
+  - **No expiry rule (OWNER DECISION 2026-11-30):** an old object can still be
+    referenced, by a deduplicated re-upload or by a redrive of up to about 14
+    days. So raw uploads are retained indefinitely, which is now a known
+    limitation.
+  - **Cleanup gaps:** only `DocumentIntakeUnavailable` triggers the cleanup in
+    `ingestion.py`. Whether other exception types occur there is **NOT
+    VERIFIED**.
+- **(c) Optional MFA: DEFERRED (OWNER DECISION 2026-11-30); the code is
+  reverted.**
+  - **Why:** with MFA OPTIONAL, managed login does not prompt enrolment.
+    Enrolment needs the Cognito API with an access token carrying
+    `aws.cognito.signin.user.admin`, but the web client requests only
+    `openid`. How the owner would get such a token is **NOT VERIFIED**, and
+    OPTIONAL without an enrolled device changes nothing.
+  - **Live read (2026-11-29):** MFA OFF, deletion protection ACTIVE.
+  - **New known limitation:** owner sign-in is password-only.
+- **HARD-002:** no rerun; infrastructure only (OWNER DECISION 2026-11-29).
+- **HARD-005:** still PROPOSED.
+- **Next steps:**
+  1. Merge.
+  2. Run a targeted plan from `main` on the API role policy (one in-place
+     change is expected; **NOT verified** until read) and review it in chat.
+  3. Apply (owner-run).
+  4. Re-read the policy live.
+  5. Open the evidence PR.
+
 ## HARD-005 (a) applied: ECR keeps 10 images — 2026-11-29
 
 **Status:** docs only, on branch `docs/hard-005-a-applied-2026-11-29`. The

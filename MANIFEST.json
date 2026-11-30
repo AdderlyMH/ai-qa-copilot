@@ -102,8 +102,8 @@
     },
     {
       "path": "docs/BACKLOG.md",
-      "bytes": 171492,
-      "sha256": "bb7bf59e60c3cfaf048bd84c9f719a0055d5108f51813ed3314f9986b908d81c"
+      "bytes": 177696,
+      "sha256": "ea54aa97931dfada61aca1ac15ea9d92f19d2218c36fc005b0e1e0d224df29c6"
     },
     {
       "path": "docs/C1_EVALUATION_RUNBOOK.md",
@@ -172,8 +172,8 @@
     },
     {
       "path": "docs/PROJECT_STATUS.md",
-      "bytes": 294604,
-      "sha256": "8594450ac4f024c3abc57cbc85549b0a8e0cd93cd88f95a407d36b90dad323cc"
+      "bytes": 296475,
+      "sha256": "a2b3127ee24b7a8dc0cd1e7364e006756ed9b3b48eccee58d46142549b63fc9b"
     },
     {
       "path": "docs/REPOSITORY_GOVERNANCE.md",

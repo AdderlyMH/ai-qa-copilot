@@ -66,6 +66,42 @@ POLICY_DOCUMENTS = ("api", "parser", "general", "executor")
 API_SOURCE = ROOT / "apps/api/src/ai_qa_copilot_api"
 
 
+def statements(document: str) -> list[str]:
+    """Return each brace-balanced ``statement { ... }`` block in a policy document."""
+
+    return [
+        block(document[match.start() :], "statement")
+        for match in re.finditer(r"\bstatement\s*\{", document)
+    ]
+
+
+def test_only_the_api_role_deletes_and_only_quarantine_objects() -> None:
+    # HARD-005 (b): the compensating delete after a failed database insert.
+    data_plane = code(DATA_PLANE.read_text(encoding="utf-8"))
+    migration = code(
+        (ROOT / "infra/modules/migration/main.tf").read_text(encoding="utf-8")
+    )
+
+    api = block(data_plane, 'data "aws_iam_policy_document" "api"')
+    deletes = [s for s in statements(api) if "s3:Delete" in s]
+    assert len(deletes) == 1
+    assert re.search(r'actions\s*=\s*\["s3:DeleteObject"\]', deletes[0])
+    assert re.findall(r"resources\s*=\s*(.+)", deletes[0]) == [
+        '["${local.data_bucket_arn}/quarantine/*"]'
+    ]
+    assert 'sid       = "DeleteQuarantine"' in deletes[0]
+
+    for name in ("parser", "general", "executor"):
+        document = block(data_plane, f'data "aws_iam_policy_document" "{name}"')
+        assert "s3:Delete" not in document and '"s3:*"' not in document, name
+
+    # One delete grant in the whole module, never on versions, and none in the
+    # migration runner's role.
+    assert data_plane.count("s3:DeleteObject") == 1
+    assert "DeleteObjectVersion" not in data_plane
+    assert "s3:Delete" not in migration
+
+
 def test_the_api_role_has_no_grant_on_the_demo_bucket() -> None:
     data_plane = DATA_PLANE.read_text(encoding="utf-8")
     api = code(block(data_plane, 'data "aws_iam_policy_document" "api"'))
@@ -78,12 +114,13 @@ def test_the_api_role_has_no_grant_on_the_demo_bucket() -> None:
         "WriteOwnLogs",
         "EnqueueJobs",
         "WriteQuarantine",
+        "DeleteQuarantine",
         "ReadAcceptedAndExports",
         "ReadApplicationSecrets",
     ]
     # Every S3 grant the API keeps is on the data bucket.
     s3_grants = re.findall(r'actions\s*=\s*\["s3:[^\n]*\n\s*resources\s*=\s*(.+)', api)
-    assert len(s3_grants) == 2
+    assert len(s3_grants) == 3
     for resources in s3_grants:
         assert "local.data_bucket_arn" in resources and "demo" not in resources
 

@@ -423,6 +423,16 @@ data "aws_iam_policy_document" "api" {
     resources = ["${local.data_bucket_arn}/quarantine/*"]
   }
 
+  # HARD-005 (b): the compensating delete when the database insert fails after
+  # the quarantine write (ingestion.py). Same scope as WriteQuarantine; with
+  # versioning on, a plain delete adds a delete marker, and the noncurrent
+  # version expires by the bucket lifecycle rule.
+  statement {
+    sid       = "DeleteQuarantine"
+    actions   = ["s3:DeleteObject"]
+    resources = ["${local.data_bucket_arn}/quarantine/*"]
+  }
+
   # Short-lived signed downloads after server-side authorization (ARCHITECTURE 10.2).
   statement {
     sid       = "ReadAcceptedAndExports"
