@@ -1,5 +1,42 @@
 # Project Status — AI Quality Engineering Copilot
 
+## HARD-005 (b) applied: quarantine delete grant — 2026-11-30
+
+**Status:** docs only, on branch `docs/hard-005-b-applied-2026-11-30`. The
+plan, apply and live reads were owner-run (not re-checked here). No code,
+infra, workflow, fixture or evidence file changed.
+
+- **Applied (owner-run, 2026-11-30):**
+  - **Plan:** a targeted plan on the function role policies showed "0 to add,
+    1 to change, 0 to destroy". Only the `api` role policy changed, in place,
+    by adding `DeleteQuarantine`.
+  - **Apply:** "Apply complete! Resources: 0 added, 1 changed, 0 destroyed."
+  - **Live re-read:** one `DeleteQuarantine` statement (`s3:DeleteObject`,
+    Allow, the data bucket's `quarantine/*`).
+  - **Drift check:** a plain plan afterwards showed "No changes."
+
+  Details: [INFRASTRUCTURE](INFRASTRUCTURE.md), "Quarantine delete grant
+  apply, 2026-11-30 (HARD-005 b)".
+- **NOT VERIFIED live:** the compensating delete itself was not exercised;
+  only the grant is verified. There is no expiry rule, so raw uploads are
+  retained indefinitely.
+- **HARD-005:** still PROPOSED. (a) and (b) are done; (c) is deferred.
+- **Remaining pre-freeze work:**
+  - **HARD-005 (d):** archive the ECR scan JSON for the deployed digests and
+    a current secret-scanning capture under `docs/evidence/` (owner exports).
+  - **HARD-005 (e):** record the budgets and the OpenAI limit in
+    INFRASTRUCTURE as dated reads:
+    - `monthly-50-hard` alerts at 80 and 100 percent, has two subscribers and
+      has no budget actions;
+    - the OpenAI project limit is 6.00 USD, enforced, with an alert at 100
+      percent;
+    - the `monthly-35` notifications are **NOT verified**.
+  - **HARD-005 (f):** correct ADR-021 from 30 to 90 days.
+  - The `/demo` copy question (A-04).
+  - The owner's read of whether the owner app was redeployed after the `next`
+    16.4.5 bump (SG-07 item 10).
+  - The deploy freeze on 2026-12-06, then the release on 2026-12-20.
+
 ## HARD-005 (b) quarantine delete, code change only; (c) deferred — 2026-11-30
 
 **Status:** code and docs on branch `infra/hard-005-b-c-quarantine-mfa`.

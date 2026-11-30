@@ -2601,6 +2601,34 @@ deliverable (a) (`docs/BACKLOG.md`): the production root passes
   2). Pushing an image alone changes no running image, but the ECR push rule
   for `migrate` stays until its deployment is checked.
 
+## Quarantine delete grant apply, 2026-11-30 (HARD-005 b)
+
+Owner-run on 2026-11-30; not re-checked here. This implements HARD-005
+deliverable (b) (`docs/BACKLOG.md`): the API role's `DeleteQuarantine`
+statement in `infra/modules/data_plane`.
+
+- **Plan:** from `main`, targeted at
+  `module.data_plane.aws_iam_role_policy.function`, the result was "0 to add,
+  1 to change, 0 to destroy".
+  - Only the `api` role policy changed, in place, by adding the statement
+    `DeleteQuarantine` (`s3:DeleteObject`, Allow, on `quarantine/*` of the data
+    bucket).
+  - The other roles' policies and all other statements were unchanged.
+- **Apply:** "Apply complete! Resources: 0 added, 1 changed, 0 destroyed."
+- **Live re-read (`aws iam get-role-policy`):** exactly one statement has Sid
+  `DeleteQuarantine`: Action `s3:DeleteObject`, Effect Allow, Resource the
+  data bucket's `quarantine/*`.
+- **Drift check:** a plain plan afterwards (`terraform plan
+  -var-file=production.tfvars -lock=false`) printed "No changes. Your
+  infrastructure matches the configuration."
+- **Not tested live:** the compensating delete itself (a failed database
+  insert after the quarantine write). The grant is verified; the behavior is
+  **NOT VERIFIED** live.
+- **Versioning:** a delete adds a delete marker, and the bucket's 30-day
+  noncurrent-version rule removes the version later.
+- **No expiry rule:** there is none on `quarantine/` (owner decision
+  2026-11-30), so raw uploads are retained indefinitely.
+
 ## CloudFront verification declined; guest demo host, 2026-10-21
 
 Owner decision, documentation only: no Terraform, tfvars or AWS change. The
