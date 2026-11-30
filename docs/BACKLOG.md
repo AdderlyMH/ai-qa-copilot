@@ -1406,6 +1406,15 @@ of this backlog.
     - **Live read (2026-11-29, owner-run; not re-checked here), before the change:** five images in the `api` repository; the deployed `api` image (digest prefix f31929c1) is the oldest, pushed 2026-11-07; nothing has been pushed since 2026-11-27; the policy keeps 5.
     - **Push rule:** the no-ECR-push rule stays in force until the apply is done and re-read live.
   - **Status:** unchanged, still PROPOSED. On deliverable (a), the "No deliverable is started" line above is superseded: the code change is made, but nothing is applied.
+- **Update (2026-11-29, deliverable (a) applied; owner-run, not re-checked here):** deliverable (a) is **APPLIED and verified live** for the four function repositories (`api`, `parser`, `general`, `executor`). Evidence is in `docs/INFRASTRUCTURE.md`, "ECR retention apply, 2026-11-29 (HARD-005 a)".
+  - **Plan:** a targeted plan from `main` at `d9a8fcd` on `aws_ecr_lifecycle_policy.function` showed "4 to add, 0 to change, 4 to destroy". The provider replaces a lifecycle policy when its text changes, and only the description and `countNumber` (5 to 10) differed. The earlier expectation of "0 to add, 4 to change" was wrong.
+  - **Apply:** "Apply complete! Resources: 4 added, 0 changed, 4 destroyed."
+  - **Live re-read:** all four policies keep the 10 most recent images. The `api` repository still holds five images, including the deployed image (digest prefix f31929c1, the oldest, pushed 2026-11-07).
+  - **Drift check:** a plain plan afterwards (2026-11-30 local time) showed "No changes. Your infrastructure matches the configuration."
+  - **`migrate` repository:** NOT changed. It has its own `images_to_keep` (default 5) in `infra/modules/migration`, and whether its image is deployed is **NOT VERIFIED**. So the no-push rule stays in force **for `migrate` only**.
+  - **No-push rule lifted** for `api`, `parser`, `general` and `executor`, with one limit: any deploy of new images to a deployed function still requires a HARD-002 rerun before the 2026-12-06 freeze (HARD-002 rerun rule of 2026-11-25; SG-07 item 2).
+  - **Still NOT VERIFIED, and untested:** whether a running Lambda function survives the deletion of its image.
+  - **Status:** HARD-005 stays **PROPOSED** overall. Deliverable (a) is done; (b) to (f) are not.
 
 **Phase 6 exit:** The live application is deployed through Terraform, monitored, cost-controlled, and passes the threat-model gates.
 

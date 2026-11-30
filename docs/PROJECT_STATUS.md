@@ -1,5 +1,40 @@
 # Project Status — AI Quality Engineering Copilot
 
+## HARD-005 (a) applied: ECR keeps 10 images — 2026-11-29
+
+**Status:** docs only, on branch `docs/hard-005-a-applied-2026-11-29`. The
+plan, apply and live reads were owner-run (not re-checked here). No code,
+infra, workflow, fixture or evidence file changed.
+
+- **Applied (owner-run, 2026-11-29):**
+  - **Plan:** a targeted plan from `main` at `d9a8fcd` showed "4 to add, 0 to
+    change, 4 to destroy". The four lifecycle policies were replaced, and only
+    the description and `countNumber` (5 to 10) differed. The expected "0 to
+    add, 4 to change" was wrong.
+  - **Apply:** "Apply complete! Resources: 4 added, 0 changed, 4 destroyed."
+  - **Live re-read:** all four function repositories keep 10. The `api`
+    repository still holds five images, including the deployed one (digest
+    prefix f31929c1).
+  - **Drift check:** a plain plan afterwards (2026-11-30 local time) showed
+    "No changes."
+
+  Details: [INFRASTRUCTURE](INFRASTRUCTURE.md), "ECR retention apply,
+  2026-11-29 (HARD-005 a)".
+- **No-push rule:** lifted for `api`, `parser`, `general` and `executor`. It
+  stays in force for `migrate`, which is unchanged and whose deployment is
+  **NOT VERIFIED**. Any deploy of new images to a deployed function still
+  requires a HARD-002 rerun before the 2026-12-06 freeze (HARD-002 rerun rule
+  of 2026-11-25; SG-07 item 2).
+- **HARD-005:** still PROPOSED overall. Deliverable (a) is done.
+- **Remaining pre-freeze work:**
+  - HARD-005 (b) quarantine and (c) Cognito MFA, as one bundled plan next;
+    then (d), (e) and (f).
+  - The `/demo` copy question (A-04).
+  - The owner's read of whether the owner app was redeployed after the `next`
+    16.4.5 bump (SG-07 item 10).
+  - The 2026-11-30 base-digest read.
+  - The deploy freeze on 2026-12-06, then the release on 2026-12-20.
+
 ## HARD-005 (a) ECR retention, code change only — 2026-11-29
 
 **Status:** code and docs on branch `infra/ecr-keep-10-hard-005-a`. **NOT
