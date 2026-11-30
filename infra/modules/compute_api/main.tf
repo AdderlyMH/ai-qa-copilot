@@ -406,9 +406,11 @@ resource "aws_lambda_function" "this" {
     variables = local.environment[each.key]
   }
 
+  # B-01: the API function emits authorization audit events at INFO; plain text defaults to WARN and drops them. The other functions keep Text.
   logging_config {
-    log_format = "Text"
-    log_group  = var.log_group_names[each.key]
+    log_format            = each.key == "api" ? "JSON" : "Text"
+    application_log_level = each.key == "api" ? "INFO" : null
+    log_group             = var.log_group_names[each.key]
   }
 
   depends_on = [aws_ecr_repository_policy.lambda_pull]
