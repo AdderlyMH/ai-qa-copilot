@@ -1,5 +1,31 @@
 # Project Status — AI Quality Engineering Copilot
 
+## HARD-005 (a) ECR retention, code change only — 2026-11-29
+
+**Status:** code and docs on branch `infra/ecr-keep-10-hard-005-a`. **NOT
+applied:** no `terraform plan` or apply was run, no AWS call was made, and no
+image was built or pushed.
+
+- **Change:** the production root's `data_plane` module call passes
+  `ecr_images_to_keep = 10` (the module default is 5), so the deployed image
+  and the rollback target stay inside the retained set
+  ([BACKLOG](BACKLOG.md), HARD-005 deliverable (a)). Only the lifecycle policy
+  of the four function repositories should change. That is **NOT verified**
+  until a targeted plan is read.
+- **OWNER DECISION (2026-11-29), HARD-002 rerun rule:** the HARD-005 changes
+  are infrastructure and documentation only, so they do not trigger the
+  2026-11-25 rerun rule. A HARD-005 change that alters a running image or a
+  dependency does require the rerun.
+- **No-ECR-push rule:** still in force until the apply is done and the policy
+  and image list are re-read live.
+- **HARD-005:** still PROPOSED, NOT accepted.
+- **Next steps:**
+  1. Merge.
+  2. Run a targeted plan from `main` and review it in chat.
+  3. Apply (owner-run).
+  4. Re-read the live policy and image list.
+  5. Open the evidence PR.
+
 ## SG-07 register rule aligned with the gate text, items 2 and 11 decided — 2026-11-29 (later)
 
 **Status:** docs only, on branch `docs/sg-07-decision-2026-11-29`. No code,
