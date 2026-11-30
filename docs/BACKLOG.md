@@ -1453,6 +1453,13 @@ of this backlog.
   - **NOT VERIFIED live:** the compensating delete itself (a failed database insert after the quarantine write) was not exercised. Only the grant is verified.
   - **Unchanged:** there is no expiry rule, so raw uploads are retained indefinitely, as recorded above.
   - **Status:** HARD-005 stays **PROPOSED**. (a) and (b) are done; (c) is deferred; (d), (e) and (f) are not done.
+- **Update (2026-11-30, deliverable (d) done; owner-run, not re-checked here):** the evidence is archived in `docs/evidence/sg-07-scan-2026-11-30/` (README with SHA-256 hashes).
+  - **Container: DONE.** The owner read the stored ECR scan results for the four deployed digests (`api` f31929c1, `parser` fa0b330c, `general` 5b90487c, `executor` 63481316) on 2026-11-30, and they are archived as redacted copies (account ID replaced with `<ACCOUNT_ID>`).
+    - Each reads `COMPLETE`, MEDIUM 2 (CVE-2026-76781 `libxml2`, CVE-2026-114406 `ca-certificates`), with no HIGH or CRITICAL. This agrees with SG-07 register item 2.
+    - These are the stored scan-on-push results (completed 2026-11-07), not a fresh scan.
+  - **Secret scanning: DONE.** A 2026-11-30 capture of the repository's Advanced Security settings shows Secret Protection enabled and Push protection On. It shows the configuration, not the alert list; whether any secret-scanning alert is open is **NOT VERIFIED**.
+  - **SG-07:** the status is unchanged. The register's status text now points to the archive instead of "pending archive".
+  - **Status:** HARD-005 stays **PROPOSED**. (a), (b) and (d) are done; (c) is deferred; (e) and (f) are not done.
 
 **Phase 6 exit:** The live application is deployed through Terraform, monitored, cost-controlled, and passes the threat-model gates.
 

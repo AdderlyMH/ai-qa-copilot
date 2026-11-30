@@ -1,5 +1,33 @@
 # Project Status — AI Quality Engineering Copilot
 
+## HARD-005 (d) done: SG-07 scan evidence archived — 2026-11-30
+
+**Status:** docs and evidence on branch
+`docs/hard-005-d-scan-evidence-2026-11-30`. No code, infra, workflow or
+fixture file changed, and no AWS call was made from this change. The files
+were exported by the owner (owner-run, not re-checked here).
+
+- **Archive:**
+  [`docs/evidence/sg-07-scan-2026-11-30/`](evidence/sg-07-scan-2026-11-30/README.md)
+  holds four redacted ECR scan-findings files (account ID replaced with
+  `<ACCOUNT_ID>`) and one secret-scanning settings capture, with SHA-256
+  hashes in its README.
+- **Container:** the stored scan-on-push results for the four deployed
+  digests each read `COMPLETE`, MEDIUM 2 (CVE-2026-76781, CVE-2026-114406),
+  with no HIGH or CRITICAL. This agrees with SG-07 item 2. They are the scans
+  stored on 2026-11-07, read on 2026-11-30, not a fresh scan.
+- **Secret scanning:** the capture shows Secret Protection enabled and Push
+  protection On. Open secret-scanning alerts are **NOT VERIFIED** by it.
+- **SG-07:** unchanged, NOT met by the gate's literal text (item 11). The
+  register's status text, and the README, now point to the archive.
+- **HARD-005:** still PROPOSED. (a), (b) and (d) are done; (c) is deferred.
+- **Remaining pre-freeze work:**
+  - HARD-005 (e): the budget and OpenAI-limit records.
+  - HARD-005 (f): the ADR-021 wording.
+  - The `/demo` copy question (A-04).
+  - The item 10 deployment read.
+  - The deploy freeze on 2026-12-06, then the release on 2026-12-20.
+
 ## HARD-005 (b) applied: quarantine delete grant — 2026-11-30
 
 **Status:** docs only, on branch `docs/hard-005-b-applied-2026-11-30`. The

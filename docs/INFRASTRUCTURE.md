@@ -1588,8 +1588,9 @@ register's rule:
 literal text: one dev-only High (item 11, zod) is accepted, not resolved.
 Every other finding is dispositioned. The owner accepts this exception and
 does not treat it as blocking the 2026-12-20 release (OWNER DECISION
-2026-11-29). Container and secret scan evidence is still pending archive
-(HARD-005 deliverable (d)).
+2026-11-29). Container and secret scan evidence: archived on 2026-11-30 in
+[`docs/evidence/sg-07-scan-2026-11-30/`](evidence/sg-07-scan-2026-11-30/README.md)
+(HARD-005 deliverable (d); owner-run).
 
 The status rests on these rows:
 
@@ -1601,8 +1602,13 @@ The status rests on these rows:
   recorded text.
 - **Item 10:** dispositioned on 2026-11-29 as a Medium under the register rule.
   Not closed.
-- **Container and secret categories:** these still rest on the owner's console
-  reads and the 2026-07-21 capture until HARD-005 (d) is done.
+- **Container and secret categories (updated 2026-11-30):** the container
+  category now rests on the archived ECR scan results for the four deployed
+  digests, and the secret category on the archived settings capture. Both are
+  owner-run, in
+  [`docs/evidence/sg-07-scan-2026-11-30/`](evidence/sg-07-scan-2026-11-30/README.md).
+  Before that, they rested on the owner's console reads and the 2026-07-21
+  capture. The register's other rows are unchanged.
 
 **Release (OWNER DECISION, 2026-11-29):** the owner does not treat the item 11
 exception as blocking the 2026-12-20 release. Under the register rule, a High

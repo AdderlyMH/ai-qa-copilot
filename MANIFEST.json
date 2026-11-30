@@ -82,8 +82,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 16993,
-      "sha256": "d2d6615da734feafe8c8dfaf28acac422fc50a61bddf3cd06de2acd385add95b"
+      "bytes": 17341,
+      "sha256": "4f453f5563150af1191ccf936e157dce1d8dc197a64754c02635bcbe848888c4"
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -102,8 +102,8 @@
     },
     {
       "path": "docs/BACKLOG.md",
-      "bytes": 178964,
-      "sha256": "91d9aca27bdf1db982fcdcc4cc260814cb1a4f78c3f75f7cc814870f917a8b6e"
+      "bytes": 180177,
+      "sha256": "f5c438f5d7fee00e20c5fc9c04af935e1b29aa83ef9689a0298b97cc0c12769b"
     },
     {
       "path": "docs/C1_EVALUATION_RUNBOOK.md",
@@ -142,8 +142,8 @@
     },
     {
       "path": "docs/INFRASTRUCTURE.md",
-      "bytes": 302034,
-      "sha256": "671dc1f78648345951b7c8fa90b8de17e869334af67978f47e3768d969ffb0e7"
+      "bytes": 302445,
+      "sha256": "7198bc4d8046800d3ca3deaeec5a9524e955be6e76ea2e6282b72c513d39a21f"
     },
     {
       "path": "docs/LOCAL_DEVELOPMENT.md",
@@ -172,8 +172,8 @@
     },
     {
       "path": "docs/PROJECT_STATUS.md",
-      "bytes": 298409,
-      "sha256": "e416fa53bc2f00403ae6a55febc7df848e81fbdf76f09a765160c0a0f2cd40c6"
+      "bytes": 299916,
+      "sha256": "f9d681f0f18a4cb60d28f727864de4961e9c2f84341de057b876af36e27b46ba"
     },
     {
       "path": "docs/REPOSITORY_GOVERNANCE.md",
@@ -339,6 +339,16 @@
       "path": "docs/evidence/hard-002-2026-11-20/README.md",
       "bytes": 13515,
       "sha256": "b7ce108e7d7ad5309b225bfc02c5a19a66a00e91cf2dfb11238e0181024ee19c"
+    },
+    {
+      "path": "docs/evidence/sg-07-scan-2026-11-30/README.md",
+      "bytes": 4441,
+      "sha256": "5f71db17df877c6afc5f2db63c6fe445d59ac0fe4a6d0ab743a91c957c8e1f07"
+    },
+    {
+      "path": "docs/evidence/sg-07-scan-2026-11-30/secret-scanning-2026-11-30.png",
+      "bytes": 116774,
+      "sha256": "0501f401588e17df7cdc04f25a8a00767d8a996b3ae1bb79a52d404c9e540913"
     },
     {
       "path": "fixtures/benchmark/README.md",
