@@ -1,5 +1,36 @@
 # Project Status — AI Quality Engineering Copilot
 
+## HARD-005 (e) and (f) done as records — 2026-11-30
+
+**Status:** docs only, on branch `docs/hard-005-e-f-records-2026-11-30`. No
+code, infra, workflow, fixture or evidence file changed. No apply was run, and
+no AWS or OpenAI call was made from this change. The reads are the owner's
+(2026-11-29, not re-checked here).
+
+- **(e) Cost guardrails:** recorded in [INFRASTRUCTURE](INFRASTRUCTURE.md),
+  "Cost guardrails read, 2026-11-29 (HARD-005 e)".
+  - `monthly-50-hard` alerts at greater than 80 and 100 percent and has no
+    budget actions, so it is an alert, not a hard cap.
+  - The OpenAI project limit of 6.00 USD, which is enforced, is the only
+    enforced spend cap found.
+  - The `monthly-35` notifications, and the OpenAI rate limits and model
+    allow-list, are **NOT VERIFIED**.
+- **(f) State-version retention:** ADR-021 now carries a dated correction.
+  The live value is 90 days, matching the bootstrap default; the 30-day figure
+  was a factual error, not a decision change. Old parser-credential values
+  stay readable in noncurrent state versions for up to about 90 days after a
+  rotation. ADR-018 and ADR-020 still repeat the 30-day figure (outside this
+  change).
+- **HARD-005:** complete except (c), which is deferred. Still PROPOSED;
+  **owner acceptance pending** (the evidence to weigh is listed in
+  [BACKLOG](BACKLOG.md), HARD-005).
+- **Remaining:**
+  - The owner's decision on accepting HARD-005.
+  - The `/demo` copy question (A-04).
+  - The item 10 deployment read.
+  - PORT-005 to PORT-008.
+  - The deploy freeze on 2026-12-06, then the release on 2026-12-20.
+
 ## HARD-005 (d) done: SG-07 scan evidence archived — 2026-11-30
 
 **Status:** docs and evidence on branch
