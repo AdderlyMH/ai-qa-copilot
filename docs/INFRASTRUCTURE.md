@@ -2558,6 +2558,49 @@ from anyio's pytest plugin, which still uses the renamed `CallSpec2`. It is a
 warning today, and it will become a failure under pytest 10 unless anyio
 changes. It is not a defect in this repository.
 
+## ECR retention apply, 2026-11-29 (HARD-005 a)
+
+Owner-run on 2026-11-29; not re-checked here. This implements HARD-005
+deliverable (a) (`docs/BACKLOG.md`): the production root passes
+`ecr_images_to_keep = 10` to the `data_plane` module.
+
+- **Plan:** from `main` at `d9a8fcd`, targeted at
+  `aws_ecr_lifecycle_policy.function`, the result was "4 to add, 0 to change,
+  4 to destroy".
+  - Each of `api`, `parser`, `general` and `executor` was replaced, because
+    the provider forces replacement when the policy text changes.
+  - The only differences were the description and `countNumber`, each going
+    from 5 to 10.
+  - No image, repository, IAM or Lambda resource, and no `migrate`
+    repository, was in the plan.
+  - The earlier expectation of "0 to add, 4 to change" was wrong.
+- **Apply:** "Apply complete! Resources: 4 added, 0 changed, 4 destroyed."
+  Each destroy and create took about a second.
+- **Live re-read after the apply:**
+  - All four repositories' policies read "Keep the 10 most recent images",
+    `tagStatus` any, `countType` `imageCountMoreThan`, `countNumber` 10.
+  - The `api` repository still holds five images, including the deployed
+    image (digest prefix f31929c1, the oldest, pushed 2026-11-07).
+  - The image counts of `parser`, `general` and `executor` are not recorded
+    here.
+- **Drift check:** a plain plan after the targeted apply (owner-run,
+  2026-11-30 local time; `terraform plan -var-file=production.tfvars
+  -lock=false` from `infra/environments/production`) printed "No changes. Your
+  infrastructure matches the configuration." It used the `aws` provider
+  v6.68.0; the Dependabot bump to 6.73 is not applied. This is the check that
+  the targeted apply left no other drift.
+- **Not changed:** the `migrate` repository, which keeps its own
+  `images_to_keep` (default 5, `infra/modules/migration`). Whether its image is
+  deployed is **NOT VERIFIED**, so the no-push rule stays in force for
+  `migrate` only.
+- **Not tested:** whether a running Lambda function survives the deletion of
+  its image stays **NOT VERIFIED**.
+- **No-push rule:** lifted for `api`, `parser`, `general` and `executor`. Any
+  deploy of new images to a deployed function still requires a HARD-002 rerun
+  before the 2026-12-06 freeze (HARD-002 rerun rule of 2026-11-25; SG-07 item
+  2). Pushing an image alone changes no running image, but the ECR push rule
+  for `migrate` stays until its deployment is checked.
+
 ## CloudFront verification declined; guest demo host, 2026-10-21
 
 Owner decision, documentation only: no Terraform, tfvars or AWS change. The
@@ -3686,6 +3729,11 @@ the rollback target.
 see HARD-005 deliverable (a) in `docs/BACKLOG.md` and the 2026-11-29 entry in
 `docs/PROJECT_STATUS.md`. Details:
 [SG-07 disposition register](#sg-07-disposition-register), item 2.)*
+*(Update, 2026-11-29: HARD-005 (a) is applied, and the no-push rule is lifted
+for the four function repositories, `api`, `parser`, `general` and
+`executor`. It stays in force for `migrate`. Any deploy of new images to a
+deployed function still requires a HARD-002 rerun before the 2026-12-06
+freeze (HARD-002 rerun rule of 2026-11-25; SG-07 item 2). See [ECR retention apply, 2026-11-29 (HARD-005 a)](#ecr-retention-apply-2026-11-29-hard-005-a).)*
 
 No Terraform change was needed: `image_uris` already takes one URI per
 function and checks the four keys. A validation that rejects the all-zero
