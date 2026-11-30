@@ -1399,6 +1399,8 @@ of this backlog.
   - **Shared API throttle:** anonymous traffic can exhaust it and lock out the owner and guests.
   - **No high availability:** a single AZ and one NAT instance.
   - **Local-credential applies without plan review:** TM-IAM-005 and TM-DATA-007 remain unmet.
+  - **Raw uploads retained indefinitely** (added 2026-11-30): there is no expiry on `quarantine/` (deliverable (b)).
+  - **Owner sign-in is password-only** (added 2026-11-30): a single owner, with self sign-up off; optional MFA is deferred (deliverable (c)).
 - **Status (2026-11-29): PROPOSED, NOT accepted.** No deliverable is started, and no apply or deploy was done.
 - **Update (2026-11-29, later):**
   - **OWNER DECISION (2026-11-29), HARD-002 rerun rule:** the HARD-005 changes (ECR lifecycle policy, quarantine bucket policy and lifecycle, Cognito MFA setting, ADR wording) are infrastructure and documentation only. They change no application source, no dependency file and no running image, so they do not trigger the 2026-11-25 HARD-002 rerun rule. If any HARD-005 change alters a running image or a dependency, the rerun is required. This records the reading that the "HARD-002 rerun rule, as it reads today" line above left NOT VERIFIED.
@@ -1415,6 +1417,34 @@ of this backlog.
   - **No-push rule lifted** for `api`, `parser`, `general` and `executor`, with one limit: any deploy of new images to a deployed function still requires a HARD-002 rerun before the 2026-12-06 freeze (HARD-002 rerun rule of 2026-11-25; SG-07 item 2).
   - **Still NOT VERIFIED, and untested:** whether a running Lambda function survives the deletion of its image.
   - **Status:** HARD-005 stays **PROPOSED** overall. Deliverable (a) is done; (b) to (f) are not.
+- **Update (2026-11-30), deliverable (b): code changed, NOT applied, NOT verified live.** On branch `infra/hard-005-b-c-quarantine-mfa`; no plan or apply was run.
+  - **Code:** the API role gets a new `DeleteQuarantine` statement: `s3:DeleteObject` on the data bucket's `quarantine/*` objects only, the same scope as `WriteQuarantine`. No other role gets a delete grant, and there is no bucket-wide or version delete. A contract test fails if the API role lacks the grant, if another function role or the migration role has an S3 delete, or if the delete reaches outside `quarantine/*`.
+  - **Versioning:** the data bucket has versioning enabled. A plain `DeleteObject` adds a delete marker and does not remove the data ([S3 User Guide, DeletingObjectVersions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjectVersions.html)). The bucket's existing lifecycle rule permanently removes noncurrent versions after 30 days. The delete markers left behind ("expired object delete markers") are not removed by the current rule ([lifecycle configuration examples](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html)). That is a possible later lifecycle change, not part of this item.
+  - **OWNER DECISION (2026-11-30): no expiry rule on `quarantine/`.** (b) is the delete grant only, because an old quarantine object can still be referenced (code read, 2026-11-30):
+    - **Deduplicated re-upload:** an intake stays in state `quarantined` after parsing. A later upload with the same content hash in the same project is deduplicated to the oldest such intake and re-enqueues a parser job for it (`ingestion.py`, `find_quarantined_hash`). That job references the original object, whatever its age. Whether the parser then reads the object for a job that already finished is **NOT VERIFIED**.
+    - **Redrive:** parser messages are kept for 4 days in the source queue and 14 days in the dead-letter queue (`data_plane`), so a redriven message could reference an object up to about two weeks old.
+    - **Readers:** the only reader of `quarantine/` objects is the parser worker, through `S3QuarantineReader` (`lambda_workers.py`, `parser_evidence_promotion.py`). The API role has no read grant there.
+  - **Known limitation:** raw uploads are retained indefinitely (see the list above).
+  - **Other exception types in `ingestion.py` (code read):** the compensating delete runs only when `DocumentIntakeUnavailable` is raised by the quarantine write or by `create_quarantined`.
+    - The S3 adapter converts `ClientError` and `BotoCoreError` to `DocumentIntakeUnavailable`, and the SQL repository converts `SQLAlchemyError` to it.
+    - Other exception types skip the cleanup. Which ones can occur in practice is **NOT VERIFIED**.
+    - A parser-queue failure after the insert leaves the object and its record in place by design ("a queue outage leaves bytes quarantined").
+  - **HARD-002 rerun:** none, because the change is infrastructure only (OWNER DECISION 2026-11-29). The contract test file changes, but no application source, dependency file or running image does.
+- **Update (2026-11-30), deliverable (c): DEFERRED, not applied; the code change is reverted on this branch.**
+  - **Live read (2026-11-29, owner-run; not re-checked here):** MFA configuration OFF; deletion protection ACTIVE.
+  - **OWNER DECISION (2026-11-30), reasons for deferring:**
+    - With MFA OPTIONAL, managed login does not prompt users to set up MFA ([MFA page](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-mfa.html)). It also does not support self-service MFA preference changes ([managed login page](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html)).
+    - Enrolment needs `AssociateSoftwareToken`, `VerifySoftwareToken` and `SetUserMFAPreference`, called with an access token carrying `aws.cognito.signin.user.admin` ([AssociateSoftwareToken](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AssociateSoftwareToken.html), [SetUserMFAPreference](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_SetUserMFAPreference.html)).
+    - The web client requests only the `openid` scope and allows the SRP and refresh-token flows. How the owner would obtain such a token is **NOT VERIFIED**.
+    - OPTIONAL without an enrolled device changes nothing.
+  - **Documentation facts found (read 2026-11-30):**
+    - TOTP (authenticator-app) MFA is supported on the `ESSENTIALS` tier this pool is pinned to; the feature-plan table lists it for Lite, Essentials and Plus ([feature plans](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html)).
+    - No SMS role is needed when only software tokens are enabled. Cognito needs the role only for SMS MFA ([MFA page](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-mfa.html)). The Terraform provider documentation says `OPTIONAL` needs at least one of the email, SMS or software-token blocks ([provider docs, `cognito_user_pool`](https://github.com/hashicorp/terraform-provider-aws/blob/main/website/docs/r/cognito_user_pool.html.markdown)).
+    - With MFA OPTIONAL, managed login prompts for the code at sign-in once the user has a preferred MFA method ([MFA page](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-mfa.html)).
+    - Not read: the `VerifySoftwareToken` API page, and the provider schema source (whether the change would be in place).
+  - **Known limitation:** owner sign-in is password-only (single owner, self sign-up off; see the list above).
+  - **Candidate for later (not approved):** an SRP-based enrolment script, or a change to the client's scopes, followed by OPTIONAL.
+- **Status (2026-11-30):** HARD-005 stays **PROPOSED**. (a) is done; (b) is coded but not applied; (c) is deferred; (d), (e) and (f) are not started.
 
 **Phase 6 exit:** The live application is deployed through Terraform, monitored, cost-controlled, and passes the threat-model gates.
 
