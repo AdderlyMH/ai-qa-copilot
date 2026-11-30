@@ -82,8 +82,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 15213,
-      "sha256": "41a6e4e794628cedd34401e0d26e38fad7e85b31155f63f71216070a0b0e9afa"
+      "bytes": 16993,
+      "sha256": "d2d6615da734feafe8c8dfaf28acac422fc50a61bddf3cd06de2acd385add95b"
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -102,8 +102,8 @@
     },
     {
       "path": "docs/BACKLOG.md",
-      "bytes": 166860,
-      "sha256": "998b8533037ee97c46fb23559bc2c00c21641546f92f31a44bbde5702535e448"
+      "bytes": 168198,
+      "sha256": "481ab0aef8cc68b80402f920b71daa86b20ad0f639ee854845aa9a874c1fa05c"
     },
     {
       "path": "docs/C1_EVALUATION_RUNBOOK.md",
@@ -142,8 +142,8 @@
     },
     {
       "path": "docs/INFRASTRUCTURE.md",
-      "bytes": 291836,
-      "sha256": "f140f72aafcc969d33b33fbf8775112cb633ca9e79ed22ab6d8a68eaa80fd839"
+      "bytes": 297656,
+      "sha256": "a2c9cae72bc01501b1d96d305c990bc2764d077beb9aff1dc2f75fb584af2b4a"
     },
     {
       "path": "docs/LOCAL_DEVELOPMENT.md",
@@ -172,8 +172,8 @@
     },
     {
       "path": "docs/PROJECT_STATUS.md",
-      "bytes": 288341,
-      "sha256": "4404300c06c1f6a4e91598e7c9cd0a1db84c87e51a6dc73d62df5b2dbac4b668"
+      "bytes": 291565,
+      "sha256": "30716ec5d2b353f47942feb13b169df050e7fb741df4da3127152b74816841a2"
     },
     {
       "path": "docs/REPOSITORY_GOVERNANCE.md",
