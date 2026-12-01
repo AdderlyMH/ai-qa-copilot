@@ -82,8 +82,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 21606,
-      "sha256": "ed9f77341c12874d8764983f232c6eb7a69e6a9a44dd22ea9f86d64c1b3a0b3b"
+      "bytes": 22394,
+      "sha256": "1dacc518f185606f010ecde299e3010b57cafd3af8a2fa8fe8684d7d91fe414c"
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -102,8 +102,8 @@
     },
     {
       "path": "docs/BACKLOG.md",
-      "bytes": 191012,
-      "sha256": "902d6de35330b993cd9f955ae98f2d32be4c064c870f71fa995b23e6c921b205"
+      "bytes": 191928,
+      "sha256": "d81f68f11c22d3ff6bb99584178f9d936a1592e21e06318bfbe1a8ccd968ec07"
     },
     {
       "path": "docs/C1_EVALUATION_RUNBOOK.md",
@@ -172,8 +172,8 @@
     },
     {
       "path": "docs/PROJECT_STATUS.md",
-      "bytes": 305192,
-      "sha256": "001bccf330a7db47f2d9e721337690c7de492e77f523c39f9dac84f06a73cabd"
+      "bytes": 306507,
+      "sha256": "a56536840f0eba9933687047672ff7a93c20db390b375122777ec0395efbb992"
     },
     {
       "path": "docs/REPOSITORY_GOVERNANCE.md",
