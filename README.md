@@ -2,7 +2,7 @@
 
 An AI quality-engineering copilot that analyzes requirements and OpenAPI specs, generates grounded API tests, and shows its evidence, with restricted execution deliberately off.
 
-> **Status (2026-11-28)**
+> **Status (2026-12-01)**
 >
 > - **Live:** a static guest demo snapshot, and an owner app with Cognito sign-in, synthetic-text analysis with OpenAI and Markdown/text upload with a visible status ([ADR-018](docs/adr/ADR-018-production-composition-lambda-runtime-and-secrets.md) production scope; [project status](docs/PROJECT_STATUS.md)).
 > - **Disabled on purpose:** restricted execution, production retrieval and indexing, and Anthropic Claude in production ([ADR-018](docs/adr/ADR-018-production-composition-lambda-runtime-and-secrets.md), owner decision 2026-10-13).
@@ -82,9 +82,8 @@ python scripts/tasks.py e2e
 | `e2e` | The Playwright smoke test: creates a project and saves a synthetic analysis against a test-only API launcher with SQLite and a fixed fake model. |
 | `db-check` | Runs migrations, rollback and the project routes against an isolated PostgreSQL container. |
 
-Last recorded run: 2248 collected, 2167 passed, 81 skipped, 8 warnings on
-2026-11-28 via `py scripts/tasks.py ci` (exit 0). The counts equal the
-2026-11-14 run.
+Last recorded run: 2266 collected, 2185 passed, 81 skipped on 2026-12-01 at
+`d90a38b` via `py scripts/tasks.py ci` (exit 0).
 
 What runs without keys, and what does not:
 
@@ -125,7 +124,9 @@ owner-app deploy run only by manual dispatch.
   2026-10-09). Its results are design-set results, not independently validated,
   never B1, B2 or gate evidence, and make no significance claim.
 - **The production model was never benchmarked.** Production uses B1/v1
-  (`gpt-5.6-terra`); the OpenAI comparison runs used O1/v1 (`gpt-6.1-sol`)
+  (`gpt-5.6-terra`, `B1_MODEL_ID` in
+  `apps/api/src/ai_qa_copilot_api/model_gateway.py`); the v4 runs used other
+  models, O1/v1 (`gpt-6.1-sol`) and Claude C1/v1 (`claude-sonnet-5-5`)
   ([evaluation report](docs/EVALUATION_REPORT.md)).
 - **No release evaluation has run.** No validation or holdout case has been
   scored, and no evaluation gate (EG-01 to EG-09) has a recorded result
@@ -193,8 +194,10 @@ rows are copied from the evaluation report. The SG-07 row also carries the
   to 2026-11-18, and 2026-11-25 to 2026-11-27; owner-run) each removed the two
   Medium findings but carried the same High (`rpm`, `rpm-libs`) and Medium and
   Low (`sqlite-libs`) findings, so the pin was reverted to the 2026-11-09 base
-  and nothing was deployed from them. The production images are still the
-  2026-11-07 set
+  and nothing was deployed from them. On 2026-11-30 the base tag resolved to
+  the already rejected `50ce5712…` base, so nothing was built and the pin
+  stays `00632c00…` ([project status](docs/PROJECT_STATUS.md), 2026-11-30).
+  The production images are still the 2026-11-07 set
   ([SG-07 disposition register](docs/INFRASTRUCTURE.md#sg-07-disposition-register),
   item 2;
   [Refresh the base image digest](docs/INFRASTRUCTURE.md#refresh-the-base-image-digest)).
@@ -210,9 +213,13 @@ rows are copied from the evaluation report. The SG-07 row also carries the
   out of the production scope (ADR-018).
 - Compute and the NAT instance run in one Availability Zone (accepted by the
   owner on 2026-10-13).
-- No high availability: a single Availability Zone and one NAT instance.
-- Shared API throttle: anonymous traffic can exhaust it and lock out the owner
-  and guests.
+- No high availability: a single Availability Zone and one NAT instance. The
+  database is RDS Single-AZ, and no availability, RPO or RTO is claimed
+  ([ADR-020](docs/adr/ADR-020-production-database-rds-postgresql.md)).
+- Shared API throttle: one stage-wide bucket of 5 requests per second, burst
+  10 (Terraform defaults in `infra/modules/compute_api`), shared by every
+  caller. Anonymous traffic can exhaust it, so the owner and guests then get
+  429.
 - Owner sign-in is password-only (single owner, self sign-up off; optional MFA
   is deferred, HARD-005 (c)).
 - The public /demo page of the showcase site describes the designed pipeline
