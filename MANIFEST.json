@@ -102,8 +102,8 @@
     },
     {
       "path": "docs/BACKLOG.md",
-      "bytes": 186237,
-      "sha256": "eacb9df79960a754096b55028a0c64f16e849a9efa51c32d3b017a0a737d3e8b"
+      "bytes": 188232,
+      "sha256": "2e6d9d402ed83e8534986e36350a300515fc63e163a883bd5b3c72283978743e"
     },
     {
       "path": "docs/C1_EVALUATION_RUNBOOK.md",
@@ -232,8 +232,8 @@
     },
     {
       "path": "docs/adr/ADR-008-cognito-owner-guest-authorization.md",
-      "bytes": 6552,
-      "sha256": "c8fdf5f650652429ceae85661eae6aad566c7f7852739fb992687793e00b7eb3"
+      "bytes": 7788,
+      "sha256": "8f0adb4315b7d50172fe8fe9f782cab539c5a1d7f7abcbe5bd2f465894f1fbe4"
     },
     {
       "path": "docs/adr/ADR-009-parser-isolation.md",

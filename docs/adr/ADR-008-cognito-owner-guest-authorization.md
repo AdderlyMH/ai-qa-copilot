@@ -82,6 +82,15 @@ The following are planned acceptance conditions; this ADR records no executed va
 | Local bypass environment guard | A local bypass is accepted only under APP_ENV=local and causes preview or production startup to fail. |
 | Authorization audit | Authorization-sensitive actions and denials produce complete audit events. |
 
+*Note (2026-11-30), cross-project access as implemented:*
+- **The policy** authorizes the owner and applies the raw-object rules.
+  - In production its project-scope check compares a value with itself: the only caller passes `requested_project_id=project_id` with `ProjectResourceReference.project(project_id)` (`main.py:2330-2331`, checked at `authorization.py:219`).
+  - Routes use `ProjectAction` READ, MUTATE, LIST, INGEST and INVOKE_MODEL. INVOKE_MODEL is used once (`main.py:1227`). APPROVE, EXECUTE, ENQUEUE_JOB and READ_RAW_OBJECT are not used.
+- **Each repository** binds child resources to the project through a `project_id` filter. For example, `SqlAlchemyExecutionJobQueue.get` (`execution_jobs.py:159`), and `get_for_project` in `citations.py` (`citations.py:262`), which is the guard the citation routes use.
+- **`apps/api/tests/test_cross_project_isolation_api.py`** requests each child resource of one project under another project's path, through every route that takes a child id. It runs the real repositories on SQLite.
+  - It does not cover `create_from_selected_candidate` (the retrieval path, disabled in production).
+  - It uses two direct-insert fixtures: the citation evidence chain and one execution result.
+
 ## Rollback criteria
 
 - Disable affected owner or guest routes, or disable the local bypass, when token validation, authorization, publication isolation, or audit controls fail.

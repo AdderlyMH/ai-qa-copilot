@@ -1497,6 +1497,24 @@ of this backlog.
   - The "open item" on the ADR-018 and ADR-020 30-day wording above is superseded: both now carry the 2026-11-30 correction pointer.
   - **README:** the shared API throttle, no high availability and password-only sign-in limitations are in the README's Limitations section (2026-11-30). The others in the list above are not added there by this change.
 - **OWNER DECISION 2026-11-30:** the 2026-11-29 infrastructure-only exemption from the HARD-002 rerun also covers B-01 (API Lambda log format JSON, level INFO). Basis: live check 2026-11-30, 401 on /projects, no authorization_audit= event in /aws/lambda/ai-qa-copilot-production-api.
+- **2026-11-30 (owner-run): B-01 applied and verified.**
+  - `terraform apply` changed only `aws_lambda_function.this["api"]`: log format Text -> JSON, application log level INFO.
+  - Afterwards `GET /projects` without a token returned 401, and the API log group held a JSON event with `authorization_audit=` (result `denied`, reason `invalid_or_missing_credentials`).
+  - The `api.request` trace line is logged, and its `trace_id` equals the audit `correlation_id`.
+  - **Not yet verified:** an owner allowed event.
+  - Parser, general and executor keep plain-text logging.
+- **2026-11-30: B-02 cross-project isolation test added** (`apps/api/tests/test_cross_project_isolation_api.py`, tests only).
+  - **Scope:** 17 cases, run against the real repositories on SQLite, with 0 skipped.
+  - **Assertions:** every case has a control under project A, and the mutating cases also assert that no child-table row changed.
+  - **Mutation proof:**
+    - removing the `project_id` filter in `execution_jobs.py` (line 159) fails 5 cases;
+    - removing the `get_for_project` filter in `citations.py` (line 262) fails 4;
+    - removing the one in `create_from_selected_candidate` (line 132) fails 0, because only the disabled retrieval path calls it.
+  - **Not covered:** the retrieval path, and anything not reachable through routes.
+  - **Earlier tests:** several earlier no-leak tests use a fake project repository that knows only project A, so they stop at "Project not found" before reaching the repository filter.
+- **Observed while writing the B-02 test, not fixed:** analysing the same citations twice in one project returns 503.
+  - **Cause:** finding IDs derive only from the rule and the cited IDs, and they are primary keys (`requirements_analysis.py:321-324`, re-checked 2026-11-30).
+  - **Production reach:** requirement analysis cannot produce a result in production (backend audit finding B-04, 2026-11-30; the audit report is kept outside the repository), so this is not reachable there.
 
 **Phase 6 exit:** The live application is deployed through Terraform, monitored, cost-controlled, and passes the threat-model gates.
 
