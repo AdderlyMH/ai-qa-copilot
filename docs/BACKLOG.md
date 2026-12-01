@@ -912,6 +912,10 @@ of this backlog.
 - **Deliverable:** Tokens, cost, p50/p95, retries, failures, and cost/success report.
 - **Acceptance:** Calculations are unit-tested and traceable to provider usage.
 - **Status:** Accepted on main through PR #126.
+- **Note (2026-11-30, backend audit, kept outside the repository):** production model calls on the deployed route are not metered in the app.
+  - `analysis_runs.py:300` builds `ModelGateway(adapter)` without metrics or pricing, so this cost accounting covers evaluation runs only.
+  - A failed but billed call leaves no usage row.
+  - The enforced cap is the 6.00 USD OpenAI project limit (PROJECT_STATUS, HARD-005 (e)).
 
 #### OBS-003 — Run routing and retrieval ablations
 

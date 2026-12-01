@@ -73,6 +73,7 @@ The following are non-negotiable release requirements:
 - **Malicious file author:** supplies adversarial requirements, PDF, JSON, XML, or OpenAPI content.
 - **Compromised dependency or build actor:** attempts supply-chain compromise.
 - **External model provider:** processes selected prompt content under provider terms and availability.
+  - *Note (2026-11-30, backend audit, kept outside the repository):* the production OpenAI adapter (B1, `model_gateway.py`) sends no `store`, `max_output_tokens` or `service_tier`. Owner text (up to 4,000 characters) is therefore sent with OpenAI's default storage, by the repository's own reading. The project's actual data-retention setting is **NOT VERIFIED**. The evaluation adapter (`openai_informed_evaluation_adapter.py`) sets `store: false`. B1 is pinned, so this is a documented limitation (README, Limitations), not a code change before release.
 - **Sandbox API operator:** receives approved requests and may return malicious payloads.
 - **Cloud administrator:** controls infrastructure and secrets; must use least privilege and protected credentials.
 
