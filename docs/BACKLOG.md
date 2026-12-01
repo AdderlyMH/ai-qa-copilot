@@ -1424,6 +1424,11 @@ of this backlog.
     - **Deduplicated re-upload:** an intake stays in state `quarantined` after parsing. A later upload with the same content hash in the same project is deduplicated to the oldest such intake and re-enqueues a parser job for it (`ingestion.py`, `find_quarantined_hash`). That job references the original object, whatever its age. Whether the parser then reads the object for a job that already finished is **NOT VERIFIED**.
     - **Redrive:** parser messages are kept for 4 days in the source queue and 14 days in the dead-letter queue (`data_plane`), so a redriven message could reference an object up to about two weeks old.
     - **Readers:** the only reader of `quarantine/` objects is the parser worker, through `S3QuarantineReader` (`lambda_workers.py`, `parser_evidence_promotion.py`). The API role has no read grant there.
+    - **Correction (2026-11-30, backend audit finding B-06):** the "deduplicated re-upload" reason above is narrower than recorded.
+      - **Idempotent enqueue:** parser job enqueue is idempotent per intake (`uq_parser_jobs_document_intake` on `document_intake_id`; `parser_queue.py`). A dedup hit on an intake that already has a job creates no new job.
+      - **When a dedup hit does create a job:** only when the intake has none. That happens when the enqueue failed after the intake commit (`ingestion.py`, separate transactions, audit finding B-07). That job then reads the original object regardless of its age.
+      - **The open question above is answered:** a dedup hit does not re-read the object for an intake whose job already exists.
+      - **The no-expiry decision is unchanged.** It still rests on the redrive reason (messages kept for up to 14 days) and on intakes whose job is still queued.
   - **Known limitation:** raw uploads are retained indefinitely (see the list above).
   - **Other exception types in `ingestion.py` (code read):** the compensating delete runs only when `DocumentIntakeUnavailable` is raised by the quarantine write or by `create_quarantined`.
     - The S3 adapter converts `ClientError` and `BotoCoreError` to `DocumentIntakeUnavailable`, and the SQL repository converts `SQLAlchemyError` to it.
