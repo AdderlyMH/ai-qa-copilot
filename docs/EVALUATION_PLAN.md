@@ -655,15 +655,23 @@ EVAL-002 (accepted through PR #106) implemented one deterministic scorer,
 `deterministic-evaluation-scorer/v1`
 (`apps/api/src/ai_qa_copilot_api/evaluation_scoring.py`), not the registry IDs
 below; no registry ID appears as a scorer name in code. Only
-`exact_policy_boundary_v1` is fully covered: its `policy_boundary` and
-`side_effects` checks compare the exact boundary and the exact
+`exact_policy_boundary_v1` has its checks implemented: the `policy_boundary`
+and `side_effects` checks compare the exact boundary and the exact
 `side-effects/v1` vector. The side-effects mismatch has a failing-case test
 (`apps/api/tests/test_evaluation_scoring.py`); the boundary mismatch has none.
 Partial coverage does not change a status here, so these stay "Planned":
 `finding_concept_and_citation_v1` (ground-truth IDs and source references, no
 concept or category matching), `traceability_and_unsupported_claim_v1` (source
 links, no unsupported-claim scoring) and `operational_evidence_v1` (cost against
-the case maximum only; no latency, provenance or budget check). The earlier
+the case maximum only; no latency, provenance or budget check). Related checks
+exist elsewhere but are not the registry scorers, so `benchmark_integrity_v1`
+and `schema_validity_v1` also stay "Planned": tests pin the v1 to v4 case-fixture
+SHA-256 values (`apps/api/tests/test_evaluation_objective_benchmark.py`) and
+`informed_run_provenance.py` refuses a v4 fixture that differs from its pin,
+while `informed_baseline.py` (`validate_informed_output`) validates
+evaluation model output against the informed response fields and
+`model_gateway.py` only requests a strict
+`json_schema` from the provider. The earlier
 all-"Planned" table is kept in history; only the status cell changed.
 
 | ID                                       | Purpose                                                                                                                                                                                                                                                | Type                       | Implementation status  |

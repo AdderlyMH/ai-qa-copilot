@@ -8,8 +8,9 @@ change, no build and no deploy.
 
 - **PR #307** (merge `ac05365`): prompt-injection isolation on the production
   analysis path (`apps/api/tests/test_analysis_run_injection_isolation.py`).
-  The injected text reaches the model only as user input, never as the
-  developer instruction.
+  The test pins that the request built for the model gateway carries the
+  injected text only in `user_input`, never in the developer instruction. It
+  does not test how the gateway maps that request to the provider payload.
 - **PR #308** (merge `1ec9dfe`): whole-app unauthenticated route matrix
   (`apps/api/tests/test_unauthenticated_route_matrix.py`). Every registered
   route not on the literal `PUBLIC_ROUTES` allowlist must answer 401 without
