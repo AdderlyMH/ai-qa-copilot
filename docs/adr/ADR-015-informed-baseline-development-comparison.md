@@ -320,6 +320,17 @@ implemented, still without any provider call or spend:
   in `evaluation_spend_control.py`. The C1 module was left unchanged to keep the
   recorded B0 run and its tests intact. A fix in one copy must be mirrored in the
   other until C1 is moved onto the shared core in a separate, tested change.
+  *Note (2026-11-30, backend audit, kept outside the repository):* the copies
+  differ in two ways:
+  - The shared core charges the pre-call checks and failed calls at its
+    worst-case pricing (`evaluation_spend_control.py:187-196, 260-262,
+    283-287`). That is the ordinary pricing unless a higher worst-case input
+    rate is configured.
+  - The shared core validates usage details (`evaluation_spend_control.py:303-314`).
+    The C1 copy uses its ordinary pricing for the worst case
+    (`c1_evaluation_model.py:280-284`) and has no usage-details check.
+
+  This is evaluation only; no production path uses either copy.
 - **Pin bumps.** The v2 recorder pins the developer-text, prompt-config and
   schema SHA-256 values. Any change to the prompt text, its configuration or the
   shared schema, however small, makes the recorder refuse until the pins are

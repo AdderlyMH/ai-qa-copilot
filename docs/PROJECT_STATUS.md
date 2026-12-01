@@ -4952,6 +4952,16 @@ bodies or structured output, unexpected models, and invalid usage. It does not
 add an API route, browser-side secret, persistence, UI flow, worker, deployment,
 paid-model validation, SG-05, or SKEL-006 application-CI evidence.
 
+*Correction (2026-11-30, backend audit, kept outside the repository), on "a
+fixed 10-second timeout":*
+- **What the 10 s value is:** it is passed to `urlopen` as a timeout for each
+  socket operation (`model_gateway.py:218`), not as a wall-clock bound on the
+  call. The effective wall-clock bound is the API Lambda timeout, which
+  Terraform requires to stay under 30 s (`infra/modules/compute_api/main.tf:71`).
+- **How timeouts are typed:** only a bare `TimeoutError` becomes
+  `ModelGatewayTimeout` (`model_gateway.py:220-221`). A connect timeout
+  surfaces as `URLError` and is typed `ModelGatewayUnavailable` (226-227).
+
 SKEL-005 has passed final acceptance on merged `main`
 `869e3c39d7304c057c7b5f73c9c1ac5a6f2e64eb`. PR #29 is merged. The final
 acceptance gate compared the merged tree

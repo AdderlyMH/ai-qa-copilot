@@ -1502,6 +1502,16 @@ refused (wrong client, expired token, or a `sub` that does not match
 no `Authorization` header (`Invoke-WebRequest "$ApiUrl/projects"`), which
 must return 401. Do not print or save the token.
 
+*Note (2026-11-30, backend audit, kept outside the repository):* a 401 can
+also come from a failed JWKS fetch, not only from a refused token.
+`PyJWKClientConnectionError` subclasses `PyJWKClientError`, which subclasses
+`PyJWTError`. `auth.py:296-297` catches `PyJWTError` and raises
+`InvalidCredentialsError`, which becomes 401 `invalid_or_missing_credentials`
+(`auth.py:353-358`). The API reaches the Cognito JWKS endpoint through the NAT
+instance. So during a NAT or Cognito outage a signed-in owner can see 401, and
+the audit event records a credential failure, not an outage. These docs give
+no procedure to tell the two cases apart.
+
 ## First end-to-end uploads, 2026-10-20
 
 Owner-observed facts. Project, document and version IDs, the API endpoint,

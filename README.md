@@ -228,6 +228,53 @@ rows are copied from the evaluation report. The SG-07 row also carries the
 - HARD-003 gaps: the `4xx` alarm's email path was not exercised, and the
   token-bucket behavior is not verified.
 - The evaluation cannot support an accuracy claim (see [Evaluation](#evaluation)).
+- Production model request settings (2026-11-30, backend audit, kept outside
+  the repository):
+  - **What the adapter sends:** the production OpenAI adapter (the B1 path in
+    `model_gateway.py`, used by `analysis_runs.py`, with `MODEL_PROVIDER` unset
+    on the API) sends only `model`, `input`, `reasoning` and `text`. It sets no
+    `store`, `max_output_tokens` or `service_tier`.
+  - **What its parser checks:** it takes the first `output_text` without
+    checking `status` or refusal parts. The evaluation adapter
+    (`openai_informed_evaluation_adapter.py`) applies those guards.
+  - **Storage:** owner text of up to 4,000 characters is therefore sent with
+    OpenAI's default storage, by the repository's own reading. The project's
+    actual data-retention setting is **NOT VERIFIED**; the OpenAI data-controls
+    page settles it.
+  - **Spend and truncation:** output per call is bounded only by the timeout
+    and the 6.00 USD OpenAI project limit. A truncation fails closed as an
+    untyped invalid-JSON error.
+  - **No change before release:** B1 is pinned by project rule, so the code
+    stays as it is; a new B2 configuration is post-release.
+- Routes that are reachable in production but inert (2026-11-30, backend
+  audit):
+  - **Execution:** `POST` execution approvals and execution jobs persist and
+    return 201. The executor runs only when
+    `AI_QA_COPILOT_EXECUTION_WORKER_ENABLED` is exactly `true`, which it is not
+    in production, so jobs stay `queued`.
+  - **`/retrievals`:** returns 503 (`UnavailableRetrievalCitationService`).
+  - **API `/demo` publication:** unavailable
+    (`UnavailableDemoPublicationRepository`).
+  - **Requirement analysis:** it requires `citation_ids`, and citations are
+    created only from retrieval traces, so it cannot produce a result in
+    production.
+  - Whether the owner app calls these routes is **NOT VERIFIED**.
+- Upload intake and the parser-job enqueue are separate transactions
+  (`ingestion.py`; 2026-11-30, backend audit). If the enqueue fails after the
+  intake commit, the owner gets a 503 and the upload stays quarantined with no
+  parser job. Re-uploading the same file retries, because the dedup path calls
+  the idempotent enqueue. Nothing reaches parsing unvalidated.
+- The upload quota check and the insert are not atomic (2026-11-30, backend
+  audit). `project_usage` is read in one session and the insert is a later
+  transaction, so concurrent uploads can exceed `max_files_per_project` or
+  `max_total_bytes_per_project`. The single owner and the shared throttle keep
+  the practical risk small. The document-version race is covered by
+  `uq_document_versions_number` and fails closed as a 503.
+- Analysing the same citations twice in one project returns 503 (2026-11-30).
+  Finding IDs derive only from the rule and the cited IDs, and they are primary
+  keys (`requirements_analysis.py:321-324`). This is not reachable in
+  production (see the inert-routes item above). It is recorded in
+  [BACKLOG](docs/BACKLOG.md), HARD-005, "Observed while writing the B-02 test".
 
 ## Costs
 

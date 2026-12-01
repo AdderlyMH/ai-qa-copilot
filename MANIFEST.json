@@ -82,8 +82,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 17987,
-      "sha256": "71982826ac5d8d6e69c3880672d69fff5eea8ddb82d57b87733dd7074445b462"
+      "bytes": 21050,
+      "sha256": "3187a720204a64ac9c971ef9b3aed87bbe2b12b4c48dff806d716fa12ac5c129"
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -102,8 +102,8 @@
     },
     {
       "path": "docs/BACKLOG.md",
-      "bytes": 189142,
-      "sha256": "35c78e74531f3a041ece5643c3764d8070dbe5dc3060827dd06e102e110747d3"
+      "bytes": 189563,
+      "sha256": "b0cda9fc2136e32e76bb518f48455bdd0d197210d88f8aba23b4e59680d3a829"
     },
     {
       "path": "docs/C1_EVALUATION_RUNBOOK.md",
@@ -142,8 +142,8 @@
     },
     {
       "path": "docs/INFRASTRUCTURE.md",
-      "bytes": 305321,
-      "sha256": "722dc670f062d2c2caf95a7b1db4061e705eeb3dd001d0e46dbb2bb6cf7dfb87"
+      "bytes": 305960,
+      "sha256": "b6883792a4c39da3faf426cf20e8514b27603981a5f7f2881aeced4cf231d8c7"
     },
     {
       "path": "docs/LOCAL_DEVELOPMENT.md",
@@ -172,8 +172,8 @@
     },
     {
       "path": "docs/PROJECT_STATUS.md",
-      "bytes": 303225,
-      "sha256": "012739a739e6c515ca9e560085db410bf57db7159262ef7da080db29b8d0a17a"
+      "bytes": 303851,
+      "sha256": "27781f889bfb8f1d7c8231450261341ef5a6dae67e5f412785f0faaa877eef7a"
     },
     {
       "path": "docs/REPOSITORY_GOVERNANCE.md",
@@ -192,8 +192,8 @@
     },
     {
       "path": "docs/THREAT_MODEL.md",
-      "bytes": 52558,
-      "sha256": "694a525b52057d94cfab455abde4d913a68b7f264546895acec46937d11d2fbb"
+      "bytes": 53114,
+      "sha256": "d67393b9995e56578ef39b03dad4f84e45bd4146500bea0dae9ed27e6c2b656c"
     },
     {
       "path": "docs/adr/ADR-001-modular-monolith.md",
@@ -267,8 +267,8 @@
     },
     {
       "path": "docs/adr/ADR-015-informed-baseline-development-comparison.md",
-      "bytes": 26757,
-      "sha256": "57cb45d8c9ab6bfe43ee554db480ccd530cb780b210cfaeb026fcc3d8d7891fe"
+      "bytes": 27383,
+      "sha256": "0a4d48dbb28af3c1d6da7a97bb245a7afbb788a60ba6ed2d87930b9e747b378e"
     },
     {
       "path": "docs/adr/ADR-016-objective-fixture-v4-provider-comparison.md",
@@ -282,8 +282,8 @@
     },
     {
       "path": "docs/adr/ADR-018-production-composition-lambda-runtime-and-secrets.md",
-      "bytes": 28484,
-      "sha256": "31eaa40a84876796cbf92af23c9580275e60917a4cabf7dc239904ffb39fc312"
+      "bytes": 28769,
+      "sha256": "ef77c3c8a6b3466ead77700b2a04e597ff9786dcb7b2ffc2477506111157f923"
     },
     {
       "path": "docs/adr/ADR-019-guest-demo-snapshot.md",
