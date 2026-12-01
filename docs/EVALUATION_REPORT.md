@@ -68,7 +68,7 @@ from the ADR-016 "Fixture v4 built" amendment.
 
 | Configuration | Provider and model | Prompt | Role | Source |
 |---|---|---|---|---|
-| B0 | Any; run here with Claude | `b0-single-prompt/v1`, naive single prompt | Shows why a naive prompt is insufficient | [Plan, section 11](EVALUATION_PLAN.md#11-baselines-and-candidates) |
+| B0 | Any; run here with Claude | `b0-single-prompt/v1`, naive single prompt | Intended to show why a naive prompt is insufficient; the recorded 0/8 is structural ([ADR-014 correction](adr/ADR-014-c1-budgeted-provider-comparison-evaluation.md#correction-b0-cannot-be-judged-on-ground-truth-or-source-references)), so it says nothing about the model | [Plan, section 11](EVALUATION_PLAN.md#11-baselines-and-candidates) |
 | B1/v1 | OpenAI `gpt-5.6-terra`, medium effort, no routing | Grounded structured workflow | The single production candidate. **No benchmark run exists**; the B1 reference run is deferred (OBS-003) | Plan, section 11; `apps/api/src/ai_qa_copilot_api/model_gateway.py` |
 | C1/v1 | Anthropic `claude-sonnet-5-5` | B0, then `informed-single-prompt/v1` | Provider comparison, never B1 evidence | [ADR-014](adr/ADR-014-c1-budgeted-provider-comparison-evaluation.md), [ADR-015](adr/ADR-015-informed-baseline-development-comparison.md) |
 | O1/v1 | OpenAI `gpt-6.1-sol` | `informed-single-prompt/v1` | Provider comparison, never B1 evidence | [ADR-016](adr/ADR-016-objective-fixture-v4-provider-comparison.md) |
@@ -150,7 +150,8 @@ acceptance was applied, not that all gates passed
 ([evidence and gate table](evidence/hard-002-2026-11-20/README.md#gate-table);
 [BACKLOG](BACKLOG.md), HARD-002). The evidence README predates the owner's
 2026-11-21 acceptance and the 2026-11-27 extension of the SG-07 item 2 risk
-acceptance to 2026-12-18, so its "NOT Accepted" and "until 2026-12-04" lines
+acceptance to 2026-12-18 (since extended to 2027-01-15 by the 2026-11-29
+OWNER DECISION), so its "NOT Accepted" and "until 2026-12-04" lines
 are kept as the record of the run, not as current status.
 
 | Gate | Recorded result |
@@ -161,7 +162,7 @@ are kept as the record of the run, not as current status.
 | SG-04 | 27/27 tests, tests pass on the run commit |
 | SG-05 | 128/128 tests, tests pass on the run commit |
 | SG-06 | Partial: 33/33 tests, db-check 151, 0 canary matches; history, image-layer and log scans NOT RUN |
-| SG-07 | UNMET while SG-07 item 2 is open; 0 findings at blocking scanner levels |
+| SG-07 | UNMET in the 2026-11-20 run while SG-07 item 2 was open; 0 findings at blocking scanner levels. Since 2026-11-29: NOT met by the gate's literal text (one dev-only High, item 11, accepted, not resolved); every other finding dispositioned; owner exception, not treated as blocking the 2026-12-20 release (OWNER DECISION 2026-11-29); scan evidence archived 2026-11-30 ([evidence](evidence/sg-07-scan-2026-11-30/README.md)) |
 | SG-08 | UNMET; 29 contract tests with no failures |
 | EVAL-007 clause | UNMET |
 
@@ -222,6 +223,14 @@ with `reciprocal-rank-fusion-v1` and the fixture embedding
 These are frozen rank observations used as a regression baseline. They are
 not the protected holdout, not the 100-case evaluation, not a live
 embedding-provider measurement, and not evidence that EG-04 has passed.
+
+**How the ranks were produced is not recorded.** The metrics are computed
+from rankings entered by hand in `fixtures/benchmark/retrieval-benchmark.v1.yaml`
+(`ranked_source_ids`) over abstract `RB-SRC-*` IDs, which appear in no other
+file. The scorer and its arithmetic are tested
+(`apps/api/tests/test_retrieval_benchmark.py`); the retriever (`hybrid-v1`) is
+not exercised, so a change to it cannot move these figures. Commit `48a422e`
+adds only that YAML file.
 
 ## 6. Cost
 
@@ -286,6 +295,27 @@ to end and a warm request 4.65 ms.
   ablations.
 - **Known open items in the records:** EVAL-055 is a probable fixture defect,
   not confirmed; the GitHub environment of each v4 run is not recorded.
+- **Release cases repeat development cases:** all 40 release (validation and
+  holdout) cases repeat a development case's model-visible inputs and expected
+  answers. This comes from a read-only audit on 2026-11-30 whose script is not
+  committed, so it is the one figure here not copied from a committed document;
+  [ADR-015](adr/ADR-015-informed-baseline-development-comparison.md#alternatives-considered)
+  already records that release cases copy development templates. The
+  repository is public, so tuning on development also tunes on holdout, and no
+  independent generalization figure exists; the holdout is recorded as
+  non-independent in the
+  [fixture guide's evaluation note](../fixtures/benchmark/README.md#holdout-isolation).
+- **No per-case objective in v1 to v3:** 59 of 60 development cases are
+  ambiguous, and a scenario-blind executor can match at most 16 of 60
+  ([ADR-015 finding](adr/ADR-015-informed-baseline-development-comparison.md#finding-the-development-split-does-not-identify-the-expected-answer)).
+  The corpus pinned for B1 (v1) inherits this; v4 fixes only the development
+  comparison (31 cases).
+- **EVAL-055:** its label is a probable, unconfirmed fixture defect (ADR-015
+  finding). It is still in the 8-case smoke set; v1 to v3 are hash-pinned and
+  unchanged.
+- **No B0-versus-grounded comparison exists:** the recorded B0 0/8 is
+  structural
+  ([ADR-014 correction](adr/ADR-014-c1-budgeted-provider-comparison-evaluation.md#correction-b0-cannot-be-judged-on-ground-truth-or-source-references)).
 - **Stale plan text:** the "Provider comparison C1/v1" part of
   [plan section 11](EVALUATION_PLAN.md#provider-comparison-c1v1-not-b1-evidence)
   still says OpenAI comparison runs are deferred and plans B0 on the 60-case

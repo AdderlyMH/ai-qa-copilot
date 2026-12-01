@@ -122,13 +122,13 @@
     },
     {
       "path": "docs/EVALUATION_PLAN.md",
-      "bytes": 54118,
-      "sha256": "16bfc72a96c359a5e4c8080d75460018064008d92ad2ab26d37151a2b406aec8"
+      "bytes": 54380,
+      "sha256": "5d35a40ae13fd8a1cd8116c3d941e75cac6e4a961844e55a9fbb4087b1e5edf3"
     },
     {
       "path": "docs/EVALUATION_REPORT.md",
-      "bytes": 16626,
-      "sha256": "736efacc74627baa343f04f7219cfcbc91d142a4520100046d8b9c49e9ff95a4"
+      "bytes": 19266,
+      "sha256": "7da5320b81c078c7d0c03321b3d9eea4e088f8426160836535723668d343181e"
     },
     {
       "path": "docs/EVALUATION_V4_LABEL_REVIEW.md",
@@ -172,8 +172,8 @@
     },
     {
       "path": "docs/PROJECT_STATUS.md",
-      "bytes": 303851,
-      "sha256": "27781f889bfb8f1d7c8231450261341ef5a6dae67e5f412785f0faaa877eef7a"
+      "bytes": 303894,
+      "sha256": "c6c14564730577241876b455f4a31414295e9f3d72eff17c6b144793ae6d6545"
     },
     {
       "path": "docs/REPOSITORY_GOVERNANCE.md",
@@ -352,8 +352,8 @@
     },
     {
       "path": "fixtures/benchmark/README.md",
-      "bytes": 28387,
-      "sha256": "37fb5dc5f6eb3df01713e1d826729075779fe1ed6c422e468460fe1313c2da05"
+      "bytes": 29164,
+      "sha256": "b4049e4c6dddfdd417e2a631b87a6861bd5fdb566023e8a762f43719b1d4cf9b"
     },
     {
       "path": "fixtures/benchmark/baselines/b0-naive-single-prompt.v1.yaml",

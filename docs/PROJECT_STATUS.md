@@ -5302,7 +5302,7 @@ release milestone.
 
 ## Next action
 
-**Current (2026-11-28):** the SG-07 decision by 2026-12-04 (the SG-07 item 2
+**As of 2026-11-28 (superseded; see the top entries of this file):** the SG-07 decision by 2026-12-04 (the SG-07 item 2
 risk acceptance runs until 2026-12-18, but a fix found after the freeze cannot
 be deployed without a freeze exception); the deploy freeze on 2026-12-06; then
 PORT-005 to PORT-008 before the 2026-12-20 release. INFRA-005 is accepted

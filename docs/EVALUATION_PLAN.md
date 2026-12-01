@@ -816,7 +816,10 @@ committed `retrieval-baseline.v1.json` report with exact-source Recall@1/@3/@5
 and @10, MRR, and no-answer false-positive rate. The fixture freezes observed
 rankings for deterministic regression comparison; it is not the protected
 holdout, the full 100-case evaluation, a live embedding-provider measurement,
-or evidence that EG-04 has passed.
+or evidence that EG-04 has passed. The rankings are entered by hand over
+abstract `RB-SRC-*` IDs that appear in no other file, and how they were
+produced is not recorded (commit `48a422e` adds only the YAML). The scorer and
+its arithmetic are tested; the retriever (`hybrid-v1`) is not exercised.
 
 Tune chunking and rank fusion on the development set only.
 

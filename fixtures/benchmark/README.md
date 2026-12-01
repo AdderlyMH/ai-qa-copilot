@@ -107,6 +107,19 @@ only through the protected release evaluation workflow. Any accidental holdout
 exposure, label change, or tuning use invalidates the affected holdout version
 and requires a replacement case plus a documented evaluation note.
 
+Known limitation: the holdout definitions and labels are committed in this
+public repository, and every release case duplicates a development case's
+model-visible inputs and expected answer
+([evaluation report, Limitations](../../docs/EVALUATION_REPORT.md#8-limitations)).
+
+Evaluation note (2026-12-01): the read-only audit of 2026-11-30 that measured
+this duplication read the validation and holdout definitions and labels of v1
+and v3 (v3 differs from v2 only in suite ID, references and budget). Because
+every release case duplicates a development case, it learned nothing the
+development split does not already show. The rule above still treats that
+exposure as invalidating, so the v1 to v3 holdout is recorded here as
+non-independent. No replacement case has been made.
+
 Security-critical fixtures may be visible because they are mandatory
 regression gates. Their visibility does not permit weakening, skipping, or
 marking them as expected failures.
