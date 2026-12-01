@@ -1296,6 +1296,8 @@ of this backlog.
   - **SG-07 status:** "SG-07 is NOT met by the gate's literal text: one dev-only High (item 11, zod) is accepted, not resolved. Every other finding is dispositioned. The owner accepts this exception and does not treat it as blocking the 2026-12-20 release (OWNER DECISION 2026-11-29). Container and secret scan evidence is still pending archive (HARD-005 deliverable (d))."
   - **Still UNMET:** SG-02, the SG-03 allowed path, SG-08 and the EVAL-007 clause.
   - **Kept as history:** the 2026-11-20 run result (SG-07 UNMET while item 2 was open), the 2026-11-21 acceptance and the 2026-11-28 update above.
+- **OWNER DECISION (2026-12-01):** The 2026-12-20 release is a portfolio release and not an MVP release-gate pass. Evaluation gates EG-01 to EG-09 have no recorded result and are recorded as unrun, not waived as passed. SG-07 stands as decided on 2026-11-29, and the other security gates stand as recorded in the HARD-002 evidence. The charter rule that post-MVP work must not begin until all MVP release gates pass is acknowledged: the Claude/OpenAI comparison work is accepted as post-MVP work done ahead of the gates under this decision.
+  - **Applies to:** `docs/EVALUATION_PLAN.md:686` and `:700` (section 10: every release gate reports a pass/fail result; security gates are mandatory release gates); `docs/THREAT_MODEL.md:349` (section 14: "Release is blocked unless every gate below passes"); `docs/PROJECT_CHARTER.md:126` ("Post-MVP work must not begin until all MVP release gates pass"); `docs/BACKLOG.md:942` (Phase 5 exit: a 100-case benchmark and CI gates support the release candidate).
 
 #### HARD-003 — Configure alarms, quotas, budgets, and circuit breakers
 

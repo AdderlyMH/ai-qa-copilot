@@ -681,6 +681,8 @@ The planned `label_completeness_and_adjudication_v1` scorer shall verify:
 
 ## 10. Evaluation release gates
 
+*OWNER DECISION 2026-12-01: the 2026-12-20 release is a portfolio release, not an MVP release-gate pass; EG-01 to EG-09 are recorded as unrun ([BACKLOG](BACKLOG.md), HARD-002).*
+
 Every release gate must report its numerator, denominator, case-manifest version, commit SHA, configuration version, and pass/fail CI exit result. Critical cases cannot be skipped, marked expected-failure, or accepted as inconclusive.
 
 | Gate                             | Required result                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
@@ -816,7 +818,10 @@ committed `retrieval-baseline.v1.json` report with exact-source Recall@1/@3/@5
 and @10, MRR, and no-answer false-positive rate. The fixture freezes observed
 rankings for deterministic regression comparison; it is not the protected
 holdout, the full 100-case evaluation, a live embedding-provider measurement,
-or evidence that EG-04 has passed.
+or evidence that EG-04 has passed. The rankings are entered by hand over
+abstract `RB-SRC-*` IDs that appear in no other file, and how they were
+produced is not recorded (commit `48a422e` adds only the YAML). The scorer and
+its arithmetic are tested; the retriever (`hybrid-v1`) is not exercised.
 
 Tune chunking and rank fusion on the development set only.
 
