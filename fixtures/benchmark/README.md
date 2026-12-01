@@ -367,7 +367,9 @@ expected reference resolves in the artifacts, and pin v1 to v4.
 A v4 result is a design-set, internally reviewed, catalog-selection result
 (`results_not_independently_validated`) and is never B1, B2 or gate evidence.
 Policy cases still fail the side-effects check by construction. The workflow and
-provenance do not yet accept v4; that is a later change.
+provenance accept v4 (ADR-016 provenance and workflow amendment, 2026-10-08):
+`informed_run_provenance.py` and the `informed-v4` baseline of
+`evaluation-provider-comparison.yml`; see "Provider-comparison workflow" below.
 
 Regenerate and verify with:
 
