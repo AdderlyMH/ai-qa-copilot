@@ -102,8 +102,8 @@
     },
     {
       "path": "docs/BACKLOG.md",
-      "bytes": 190011,
-      "sha256": "7d4aa368de67a014d9aff9ee6ac523669b6fceea0738402a8ab71a33af64ca70"
+      "bytes": 191012,
+      "sha256": "902d6de35330b993cd9f955ae98f2d32be4c064c870f71fa995b23e6c921b205"
     },
     {
       "path": "docs/C1_EVALUATION_RUNBOOK.md",
@@ -122,8 +122,8 @@
     },
     {
       "path": "docs/EVALUATION_PLAN.md",
-      "bytes": 54380,
-      "sha256": "5d35a40ae13fd8a1cd8116c3d941e75cac6e4a961844e55a9fbb4087b1e5edf3"
+      "bytes": 54559,
+      "sha256": "4d3daa9527decc1f2ea793630ecee14a598a38d4c8fb0818b16bf856f87e243e"
     },
     {
       "path": "docs/EVALUATION_REPORT.md",

@@ -681,6 +681,8 @@ The planned `label_completeness_and_adjudication_v1` scorer shall verify:
 
 ## 10. Evaluation release gates
 
+*OWNER DECISION 2026-12-01: the 2026-12-20 release is a portfolio release, not an MVP release-gate pass; EG-01 to EG-09 are recorded as unrun ([BACKLOG](BACKLOG.md), HARD-002).*
+
 Every release gate must report its numerator, denominator, case-manifest version, commit SHA, configuration version, and pass/fail CI exit result. Critical cases cannot be skipped, marked expected-failure, or accepted as inconclusive.
 
 | Gate                             | Required result                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
