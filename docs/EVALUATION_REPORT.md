@@ -320,6 +320,9 @@ to end and a warm request 4.65 ms.
   [plan section 11](EVALUATION_PLAN.md#provider-comparison-c1v1-not-b1-evidence)
   still says OpenAI comparison runs are deferred and plans B0 on the 60-case
   development split. ADR-014's correction and the ADR-016 live results
-  supersede both. The scorer registry also marks every scorer "Planned",
-  although EVAL-002 (deterministic scorers) is accepted. Neither is corrected
-  in this report.
+  supersede both. The scorer registry also marked every scorer "Planned",
+  although EVAL-002 (deterministic scorers) is accepted. The plan was annotated
+  on 2026-12-01: section 11 has a dated note naming the superseded text, and the
+  registry marks `exact_policy_boundary_v1` "Implemented (EVAL-002)", the only
+  one verified in code, with the rest still "Planned". No figure in this report
+  changed.

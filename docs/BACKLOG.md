@@ -1657,6 +1657,22 @@ of this backlog.
 - Parser-security fixtures and provenance requirements for each added format.
 - Integration with failure analysis only after evaluation demonstrates value.
 
+### Post-release candidates — unauthenticated API surface (2026-12-01)
+
+Both are **candidate, not approved scope**. They come from the whole-app
+unauthenticated route matrix (`apps/api/tests/test_unauthenticated_route_matrix.py`,
+PR #308) and the owner's live read of 2026-12-01 (README, Limitations). Each
+changes `apps/api/src`, so each needs a HARD-002 rerun and a deploy, and
+neither is planned before the 2026-12-20 release.
+
+- **Candidate, not approved scope:** stop serving the FastAPI default docs
+  routes (`/openapi.json`, `/docs`, `/docs/oauth2-redirect`, `/redoc`) without
+  credentials, or disable them in production. When done, remove those entries
+  from `PUBLIC_ROUTES` in the matrix test.
+- **Candidate, not approved scope:** authenticate before request-body
+  validation, so that the seven POST routes that now answer 422 to an
+  unauthenticated request with an invalid body answer 401 instead.
+
 ## 12. Definition of Ready
 
 An issue is Ready when:

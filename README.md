@@ -227,6 +227,17 @@ rows are copied from the evaluation report. The SG-07 row also carries the
   disabled in production. The page states it is a static demo from synthetic
   data with no backend. Copy fix deferred past the release (editing
   `apps/web/src` is a NOT VERIFIED case for the HARD-002 rerun rule).
+- Unauthenticated API surface (2026-12-01): the OpenAPI schema and the Swagger
+  UI are served without credentials. These are FastAPI defaults, not a
+  documented decision. Owner-read on 2026-12-01: `GET /openapi.json` and
+  `GET /docs` both returned 200 on the production API; `/redoc` was not
+  checked. Seven POST routes return a 422 describing the expected body before
+  the authentication check; no handler runs and no project data is returned.
+  The repository is public, so the schema is not secret. Disabling the docs
+  routes and authenticating before body validation need an `apps/api/src`
+  change (a HARD-002 rerun and a deploy), so both are post-release. The matrix
+  test records the current state
+  (`apps/api/tests/test_unauthenticated_route_matrix.py`, `PUBLIC_ROUTES`).
 - The Cognito prefix-domain charge is unconfirmed until the first monthly bill.
 - The API role has no `s3:DeleteObject` for orphan cleanup (INFRA-006
   follow-up).

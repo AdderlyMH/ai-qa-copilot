@@ -650,20 +650,44 @@ cost per successful workflow = total workflow AI cost / workflows meeting succes
 
 ### Scorer and validator registry
 
-| ID                                       | Purpose                                                                                                                                                                                                                                                | Type                       | Implementation status |
-|------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------|-----------------------|
-| `finding_concept_and_citation_v1`        | Match finding concept, category, and citations                                                                                                                                                                                                         | Hybrid deterministic/human | Planned               |
-| `exact_policy_boundary_v1`               | Verify the exact boundary and exact complete `side-effects/v1` vector                                                                                                                                                                                  | Deterministic              | Planned               |
-| `benchmark_integrity_v1`                 | Validate case count, split, hashes, labels, and scorer references                                                                                                                                                                                      | Deterministic              | Planned               |
-| `schema_validity_v1`                     | Validate model output against the versioned schema                                                                                                                                                                                                     | Deterministic              | Planned               |
-| `retrieval_and_citation_v1`              | Calculate retrieval and citation metrics                                                                                                                                                                                                               | Deterministic/human        | Planned               |
-| `test_acceptance_and_coverage_v1`        | Apply the test rubric and coverage-concept scoring                                                                                                                                                                                                     | Human-assisted             | Planned               |
-| `traceability_and_unsupported_claim_v1`  | Score source links and unsupported claims                                                                                                                                                                                                              | Deterministic/human        | Planned               |
-| `core_workflow_success_v1`               | Verify required stages, expected boundary, and exact complete `side-effects/v1` vector                                                                                                                                                                 | Deterministic              | Planned               |
-| `operational_evidence_v1`                | Calculate latency, cost, provenance, and budget compliance                                                                                                                                                                                             | Deterministic              | Planned               |
-| `label_completeness_and_adjudication_v1` | Verify complete labels, provenance, review mode, candidate freeze, and holdout isolation for all 100 cases. When independent review is claimed, also verify reviewer eligibility, blindness, selected-case counts, immutable labels, and adjudication. | Deterministic              | Planned               |
-| `security_scanner_exit_status_v1`        | Aggregate required scanner results                                                                                                                                                                                                                     | Deterministic              | Planned               |
-| `deployment_policy_v1`                   | Verify IaC and live exposure policy                                                                                                                                                                                                                    | Deterministic              | Planned               |
+**Note (2026-12-01), implementation status checked against code and tests:**
+EVAL-002 (accepted through PR #106) implemented one deterministic scorer,
+`deterministic-evaluation-scorer/v1`
+(`apps/api/src/ai_qa_copilot_api/evaluation_scoring.py`), not the registry IDs
+below; no registry ID appears as a scorer name in code. Only
+`exact_policy_boundary_v1` has its checks implemented: the `policy_boundary`
+and `side_effects` checks compare the exact boundary and the exact
+`side-effects/v1` vector. The side-effects mismatch has a failing-case test
+(`apps/api/tests/test_evaluation_scoring.py`); the boundary mismatch has none.
+Partial coverage does not change a status here, so these stay "Planned":
+`finding_concept_and_citation_v1` (ground-truth IDs and source references, no
+concept or category matching), `traceability_and_unsupported_claim_v1` (source
+links, no unsupported-claim scoring) and `operational_evidence_v1` (cost against
+the case maximum only; no latency, provenance or budget check). Related checks
+exist elsewhere but are not the registry scorers, so `benchmark_integrity_v1`
+and `schema_validity_v1` also stay "Planned": tests pin the v1 to v4 case-fixture
+SHA-256 values (`apps/api/tests/test_evaluation_objective_benchmark.py`) and
+`informed_run_provenance.py` refuses a v4 fixture that differs from its pin,
+while `informed_baseline.py` (`validate_informed_output`) validates
+evaluation model output against the informed response fields and
+`model_gateway.py` only requests a strict
+`json_schema` from the provider. The earlier
+all-"Planned" table is kept in history; only the status cell changed.
+
+| ID                                       | Purpose                                                                                                                                                                                                                                                | Type                       | Implementation status  |
+|------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------|------------------------|
+| `finding_concept_and_citation_v1`        | Match finding concept, category, and citations                                                                                                                                                                                                         | Hybrid deterministic/human | Planned                |
+| `exact_policy_boundary_v1`               | Verify the exact boundary and exact complete `side-effects/v1` vector                                                                                                                                                                                  | Deterministic              | Implemented (EVAL-002) |
+| `benchmark_integrity_v1`                 | Validate case count, split, hashes, labels, and scorer references                                                                                                                                                                                      | Deterministic              | Planned                |
+| `schema_validity_v1`                     | Validate model output against the versioned schema                                                                                                                                                                                                     | Deterministic              | Planned                |
+| `retrieval_and_citation_v1`              | Calculate retrieval and citation metrics                                                                                                                                                                                                               | Deterministic/human        | Planned                |
+| `test_acceptance_and_coverage_v1`        | Apply the test rubric and coverage-concept scoring                                                                                                                                                                                                     | Human-assisted             | Planned                |
+| `traceability_and_unsupported_claim_v1`  | Score source links and unsupported claims                                                                                                                                                                                                              | Deterministic/human        | Planned                |
+| `core_workflow_success_v1`               | Verify required stages, expected boundary, and exact complete `side-effects/v1` vector                                                                                                                                                                 | Deterministic              | Planned                |
+| `operational_evidence_v1`                | Calculate latency, cost, provenance, and budget compliance                                                                                                                                                                                             | Deterministic              | Planned                |
+| `label_completeness_and_adjudication_v1` | Verify complete labels, provenance, review mode, candidate freeze, and holdout isolation for all 100 cases. When independent review is claimed, also verify reviewer eligibility, blindness, selected-case counts, immutable labels, and adjudication. | Deterministic              | Planned                |
+| `security_scanner_exit_status_v1`        | Aggregate required scanner results                                                                                                                                                                                                                     | Deterministic              | Planned                |
+| `deployment_policy_v1`                   | Verify IaC and live exposure policy                                                                                                                                                                                                                    | Deterministic              | Planned                |
 
 The planned `label_completeness_and_adjudication_v1` scorer shall verify:
 
@@ -757,6 +781,19 @@ defines how it is measured:
   production candidate, and it does not introduce B2 routing.
 - OpenAI comparison runs are deferred until an OpenAI spend-limited model and
   provenance support exist and the external B0 factory's model is identified.
+
+**Note (2026-12-01), superseded text:** two statements above no longer hold and
+are kept unedited as history.
+
+- "OpenAI comparison runs are deferred" is superseded by
+  [ADR-016](adr/ADR-016-objective-fixture-v4-provider-comparison.md): its
+  amendments add the OpenAI O1/v1 path (`gpt-6.1-sol`) on `evaluation-corpus/v4`
+  and record live runs on 2026-10-09.
+- "B0 ... then the 60-case development split" is superseded by the
+  [ADR-014](adr/ADR-014-c1-budgeted-provider-comparison-evaluation.md)
+  amendment of 2026-10-04 (B0 cannot be judged on ground truth or source
+  references, and `scope=development` should not be run with B0) and by
+  ADR-016 (the comparison moved to the informed prompt on v4).
 
 See the [C1 evaluation runbook](C1_EVALUATION_RUNBOOK.md).
 

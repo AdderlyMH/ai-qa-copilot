@@ -1,5 +1,29 @@
 # Project Status — AI Quality Engineering Copilot
 
+## Injection-isolation and route-matrix tests, live docs-route check — 2026-12-01 (afternoon)
+
+**Status:** two test-only PRs merged, then docs only, on branch
+`docs/route-matrix-and-plan-annotations-2026-12-01`. No `apps/api/src`
+change, no build and no deploy.
+
+- **PR #307** (merge `ac05365`): prompt-injection isolation on the production
+  analysis path (`apps/api/tests/test_analysis_run_injection_isolation.py`).
+  The test pins that the request built for the model gateway carries the
+  injected text only in `user_input`, never in the developer instruction. It
+  does not test how the gateway maps that request to the provider payload.
+- **PR #308** (merge `1ec9dfe`): whole-app unauthenticated route matrix
+  (`apps/api/tests/test_unauthenticated_route_matrix.py`). Every registered
+  route not on the literal `PUBLIC_ROUTES` allowlist must answer 401 without
+  credentials; all 26 protected routes do. Before it, 15 of the 26 had no
+  explicit unauthenticated-401 test.
+- **Live check (owner-read, 2026-12-01):** `GET /openapi.json` and `GET /docs`
+  both returned 200 on the production API; `/redoc` was not checked. Recorded
+  in the README Limitations; the two fixes are post-release candidates, not
+  approved scope ([BACKLOG](BACKLOG.md), section 11).
+- **Not done:** no source change, no deploy, no HARD-002 rerun. SG-02 stays
+  **UNMET**: the isolation test covers one path and is not the `SEC-PI-*`
+  matrix SG-02 requires.
+
 ## Release-gate owner decision, README refresh, evaluation limitations — 2026-12-01
 
 **Status:** docs only, on branch `docs/evaluation-honesty-2026-12-01`. No new
