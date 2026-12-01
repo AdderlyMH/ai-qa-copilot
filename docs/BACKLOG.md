@@ -1512,6 +1512,10 @@ of this backlog.
   - The `api.request` trace line is logged, and its `trace_id` equals the audit `correlation_id`.
   - **Not yet verified:** an owner allowed event.
   - Parser, general and executor keep plain-text logging.
+- **2026-11-30 (owner-run, 22:24 Lima): B-01 closed.**
+  - Signing in to the owner app and loading the project list produced an `authorization_audit=` event in the API log group: `result` allowed, `principal_type` owner, `action` project.list, reason `owner_project_collection_access`.
+  - The event holds the owner's actor ID, and no token or document text.
+  - The owner app listed its active projects normally with the JSON log format in place.
 - **2026-11-30: B-02 cross-project isolation test added** (`apps/api/tests/test_cross_project_isolation_api.py`, tests only).
   - **Scope:** 17 cases, run against the real repositories on SQLite, with 0 skipped.
   - **Assertions:** every case has a control under project A, and the mutating cases also assert that no child-table row changed.
