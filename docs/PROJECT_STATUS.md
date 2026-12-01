@@ -1,5 +1,29 @@
 # Project Status — AI Quality Engineering Copilot
 
+## Release-gate owner decision, README refresh, evaluation limitations — 2026-12-01
+
+**Status:** docs only, on branch `docs/evaluation-honesty-2026-12-01`. No new
+evaluation run, no fixture data change (only the `fixtures/benchmark/README.md`
+text changed), and no build, apply or deploy.
+
+- **OWNER DECISION 2026-12-01** ([BACKLOG](BACKLOG.md):1299): the 2026-12-20
+  release is a portfolio release, not an MVP release-gate pass; EG-01 to EG-09
+  are recorded as unrun, not waived as passed. It clarifies that the older
+  "EG-02 to EG-09 have no recorded result" lines (BACKLOG.md:1573 and
+  PROJECT_STATUS.md:620) also apply to EG-01.
+- **README refreshed** (PR #305, merged): status date 2026-12-01; last test run
+  2266 collected, 2185 passed, 81 skipped at `d90a38b`.
+- **Evaluation limitations** added to [EVALUATION_REPORT](EVALUATION_REPORT.md)
+  sections 4, 5.2 and 8 and to [EVALUATION_PLAN](EVALUATION_PLAN.md) section 13:
+  - release cases duplicate development cases;
+  - the retrieval baseline ranks are hand-entered;
+  - v1 to v3 have no per-case objective;
+  - EVAL-055 is unconfirmed;
+  - no B0-versus-grounded comparison exists;
+  - the holdout is recorded as non-independent in the
+    [fixtures README](../fixtures/benchmark/README.md#holdout-isolation)
+    evaluation note.
+
 ## HARD-005 accepted, closeouts — 2026-11-30
 
 **Status:** docs only, on branch
