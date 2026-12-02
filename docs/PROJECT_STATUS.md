@@ -1,5 +1,35 @@
 # Project Status — AI Quality Engineering Copilot
 
+## Cross-subject test, dependency-PR hold — 2026-12-01 (evening)
+
+**Status:** one test-only PR merged, then docs only, on branch
+`docs/c1-runbook-and-status-2026-12-01`. No `apps/api/src` change, no build
+and no deploy.
+
+- **PR #309** (merge `7fa273a`): the route-matrix findings and plan
+  annotations recorded in the entry below.
+- **PR #310** (merge `5eefa14`): cross-subject denial matrix
+  (`apps/api/tests/test_cross_subject_denial_matrix.py`, 25 cases). The API
+  has a single configured owner (`COGNITO_OWNER_SUBJECT`) and no per-project
+  owner column; a valid token for another subject is refused 403 `Owner
+  access required` before any lookup. 22 of the 26 protected routes had no
+  such test; the other 4 are tested elsewhere. Mutation proof (from the PR):
+  with the owner check disabled, all 22 route cases failed. No route returned
+  the owner's data. This is not per-resource tenant isolation and not SG
+  evidence on its own.
+- **ci baseline at `5eefa14`:** `python scripts/tasks.py ci` passed with 2322
+  collected, 2241 passed and 81 skipped (run locally 2026-12-01 on this
+  branch, whose only changes from `5eefa14` are documentation and
+  `MANIFEST.json`).
+- **OWNER DECISION 2026-12-01:** none of the 6 open Dependabot PRs is merged
+  before the 2026-12-20 release:
+  - #314 and #313: hashicorp/aws 6.68.0 to 6.74.0 (infra only);
+  - #312 httpx, #311 types-pyyaml, #283 ruff, #282 pyyaml.
+
+  Reason: the pip bumps change `uv.lock`/`pyproject.toml` and would trigger
+  the HARD-002 rerun. Why the pip PRs' checks fail has not been looked at.
+- **Not done:** no source change, no deploy.
+
 ## Injection-isolation and route-matrix tests, live docs-route check — 2026-12-01 (afternoon)
 
 **Status:** two test-only PRs merged, then docs only, on branch

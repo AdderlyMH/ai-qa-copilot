@@ -155,9 +155,11 @@ of at least 5.40 for B0, up to the 6.00 maximum) but its output is not a model
 comparison. Validation and holdout are not available in this workflow. Total
 spend across resumed or repeated runs is the sum of their ledgers.
 
-OpenAI comparison runs are not available: the workflow refuses `openai` until
-the external B0 factory's model is identified and an OpenAI spend-limited model
-and provenance support exist.
+OpenAI is not available for this baseline: the workflow accepts `openai` only
+with `baseline: informed-v4` and refuses it for `b0` and `informed`; the
+external B0 factory input was removed (see
+[ADR-016](adr/ADR-016-objective-fixture-v4-provider-comparison.md) and
+[informed-v4 runs](#informed-v4-runs)). (updated 2026-12-01)
 
 ## Informed baseline smoke run
 
@@ -326,7 +328,11 @@ the model selected 26 IDs, 5 of them the expected IDs.
 > scores to compare providers or models. Reference grammar, boundary selection,
 > over- and under-selection counts, validity, cost and token use remain
 > informative. Do not run `scope=development` for a comparison on `v1`, `v2` or
-> `v3`; the OpenAI comparison work is paused (see ADR-015).
+> `v3`; the OpenAI comparison work was paused on 2026-10-05 (see ADR-015). The
+> v4 comparison ran on 2026-10-09; see
+> [ADR-016](adr/ADR-016-objective-fixture-v4-provider-comparison.md#amendment--live-results-2026-10-09)
+> and the [provider comparison](EVALUATION_V4_PROVIDER_COMPARISON.md).
+> (updated 2026-12-01)
 
 ### Record after the run
 
@@ -359,7 +365,9 @@ dispatch, so total spend is the sum of the ledgers.
 ### Prerequisites
 
 1. **Merge to `main`** the v4 fixture, the OpenAI adapter and factory, and the
-   v4 provenance and workflow support. The workflow runs only from `main`.
+   v4 provenance and workflow support. The workflow file itself does not
+   restrict the branch; any restriction is set in the GitHub environment
+   settings, which the repository does not record. (updated 2026-12-01)
 2. **Environments and keys** (repository settings, not created by code):
    - `c1-evaluation` with an `ANTHROPIC_API_KEY` secret (exists from earlier runs);
    - `openai-evaluation` with an `OPENAI_API_KEY` secret (new).
@@ -446,7 +454,10 @@ collide with v3 (`informed-anthropic-…`) or b0 (`c1-…`) artifacts.
     a `reasoning_tokens` field (an integer, or null if not reported).
 - One line per selected case (1, 8 or 31), every one `outcome: "succeeded"` and
   `failure: null`.
-- `calibration_ratio` at most 1.15 (OpenAI's ratio is unverified until the probe).
+- `calibration_ratio` at most 1.15 (OpenAI's ratio was recorded as 0.4482 to
+  0.4700; see
+  [ADR-016](adr/ADR-016-objective-fixture-v4-provider-comparison.md#unverified-items-resolved)).
+  (updated 2026-12-01)
 - `output_tokens` below 4,096 (a truncated call fails closed and is charged its
   worst case).
 - `max_call_microusd` 110000 and the dispatched run limit on every line.
